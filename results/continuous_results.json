@@ -1,0 +1,833 @@
+{
+  "design": {
+    "delta_sd": 0.25,
+    "alpha": 0.05,
+    "sizes": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600
+    ],
+    "reps_per_scenario_size": 5000,
+    "outcome": "Y = rho*z_dgp - delta*treat + sqrt(1-rho^2)*eps; Var(Y|treat)=1, corr(Y,z_dgp|treat)=rho",
+    "randomization": "1:1 exactly balanced, bootstrap resample of 422 cross-fitted scores",
+    "analysis": "two-sided t test of treatment: unadjusted OLS vs ANCOVA + score (standardized by locked constants)"
+  },
+  "score_info": {
+    "n_patients": 422,
+    "score_clinical": {
+      "locked_mean": 0.0031832882642875704,
+      "locked_sd": 0.22507991408586003
+    },
+    "score_combined": {
+      "locked_mean": -0.0022195534510224095,
+      "locked_sd": 0.2817451263586779
+    },
+    "corr_clinical_combined": 0.2955862078801359
+  },
+  "rho_anchors_royston_sauerbrei": {
+    "combined": {
+      "gamma_per_sd": 0.28,
+      "D": 0.44681535404960465,
+      "R2_D": 0.10823286282396674,
+      "implied_rho": 0.3289876332386473
+    },
+    "clinical": {
+      "gamma_per_sd": 0.166,
+      "D": 0.2648976741865513,
+      "R2_D": 0.040913404220643095,
+      "implied_rho": 0.20227062124946146
+    }
+  },
+  "scenarios": {
+    "combined_rho030": {
+      "dgp_score": "score_combined",
+      "rho": 0.3,
+      "rho_label": "empirically anchored",
+      "adjusted_method": "combined_adjusted",
+      "effective_rho_other_score": 0.08867586236404076,
+      "by_n": {
+        "100": {
+          "unadjusted": {
+            "rejection_rate": 0.2428,
+            "mc_se": 0.006063796830369566,
+            "mean_estimate": -0.25175950775166694,
+            "mean_se": 0.19930916586951325,
+            "mean_residual_variance": 0.9982854288680745
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.2616,
+            "mc_se": 0.0062155521074157205,
+            "mean_estimate": -0.2510461875295418,
+            "mean_se": 0.19123777718351812,
+            "mean_residual_variance": 0.9096464637500449,
+            "paired_diff_vs_unadjusted": 0.0188,
+            "paired_diff_se": 0.003920763506932732
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.2422,
+            "mc_se": 0.006058698870219579,
+            "mean_estimate": -0.25172756150980774,
+            "mean_se": 0.19957672154446726,
+            "mean_residual_variance": 0.9908780345192496,
+            "paired_diff_vs_unadjusted": -0.0006,
+            "paired_diff_se": 0.002358185787431009
+          }
+        },
+        "200": {
+          "unadjusted": {
+            "rejection_rate": 0.4278,
+            "mc_se": 0.006996958767921961,
+            "mean_estimate": -0.2523084449475451,
+            "mean_se": 0.14116947989208464,
+            "mean_residual_variance": 0.9990293595800281
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.4634,
+            "mc_se": 0.007052098127507869,
+            "mean_estimate": -0.2522255981297209,
+            "mean_se": 0.13511323681539916,
+            "mean_residual_variance": 0.9104027351783202,
+            "paired_diff_vs_unadjusted": 0.0356,
+            "paired_diff_se": 0.004488937303151195
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.428,
+            "mc_se": 0.00699737093485832,
+            "mean_estimate": -0.25235457626686164,
+            "mean_se": 0.14097995525807638,
+            "mean_residual_variance": 0.9912612772316559,
+            "paired_diff_vs_unadjusted": 0.0002,
+            "paired_diff_se": 0.002457885318733974
+          }
+        },
+        "300": {
+          "unadjusted": {
+            "rejection_rate": 0.5816,
+            "mc_se": 0.006976266049972578,
+            "mean_estimate": -0.2515057582169106,
+            "mean_se": 0.11538024036929227,
+            "mean_residual_variance": 1.0001314398435763
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.6168,
+            "mc_se": 0.006875431041032991,
+            "mean_estimate": -0.2512089938111357,
+            "mean_se": 0.11028408266009747,
+            "mean_residual_variance": 0.9107120204327214,
+            "paired_diff_vs_unadjusted": 0.0352,
+            "paired_diff_se": 0.004489568269293711
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.5844,
+            "mc_se": 0.006969600275482088,
+            "mean_estimate": -0.2515649405145999,
+            "mean_se": 0.11512452975428204,
+            "mean_residual_variance": 0.9924026603488626,
+            "paired_diff_vs_unadjusted": 0.0028,
+            "paired_diff_se": 0.002332277835932245
+          }
+        },
+        "400": {
+          "unadjusted": {
+            "rejection_rate": 0.7034,
+            "mc_se": 0.006459542398653329,
+            "mean_estimate": -0.25033930378103747,
+            "mean_se": 0.09994186139847504,
+            "mean_residual_variance": 1.00008841542334
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.7484,
+            "mc_se": 0.006136732681158599,
+            "mean_estimate": -0.2504139549453919,
+            "mean_se": 0.09548619013622499,
+            "mean_residual_variance": 0.9105632327231681,
+            "paired_diff_vs_unadjusted": 0.045,
+            "paired_diff_se": 0.004321890297907784
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.7068,
+            "mc_se": 0.006437915190494513,
+            "mean_estimate": -0.25038907889407014,
+            "mean_se": 0.0996827555106334,
+            "mean_residual_variance": 0.9924650349501953,
+            "paired_diff_vs_unadjusted": 0.0034,
+            "paired_diff_se": 0.0021996944631348754
+          }
+        },
+        "500": {
+          "unadjusted": {
+            "rejection_rate": 0.792,
+            "mc_se": 0.00573996515668867,
+            "mean_estimate": -0.24951689412971617,
+            "mean_se": 0.08936811502366125,
+            "mean_residual_variance": 0.9993300206102722
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.8306,
+            "mc_se": 0.005304783501708623,
+            "mean_estimate": -0.2501158795849433,
+            "mean_se": 0.08534372350847766,
+            "mean_residual_variance": 0.9095367126956871,
+            "paired_diff_vs_unadjusted": 0.0386,
+            "paired_diff_se": 0.003760962239559642
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.7916,
+            "mc_se": 0.0057440306405867995,
+            "mean_estimate": -0.2494248675156463,
+            "mean_se": 0.08911128779325313,
+            "mean_residual_variance": 0.9916068749809425,
+            "paired_diff_vs_unadjusted": -0.0004,
+            "paired_diff_se": 0.0019185161299369274
+          }
+        },
+        "600": {
+          "unadjusted": {
+            "rejection_rate": 0.8618,
+            "mc_se": 0.004880589308679844,
+            "mean_estimate": -0.2500181354600696,
+            "mean_se": 0.08159652158894373,
+            "mean_residual_variance": 0.9995696937654247
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.8946,
+            "mc_se": 0.004342599221664372,
+            "mean_estimate": -0.2502267027300428,
+            "mean_se": 0.07790809126342292,
+            "mean_residual_variance": 0.9097130684194444,
+            "paired_diff_vs_unadjusted": 0.0328,
+            "paired_diff_se": 0.003421574701023921
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.8654,
+            "mc_se": 0.0048266518415978595,
+            "mean_estimate": -0.25000606301565165,
+            "mean_se": 0.08133429784757425,
+            "mean_residual_variance": 0.9915434426266493,
+            "paired_diff_vs_unadjusted": 0.0036,
+            "paired_diff_se": 0.0017657948936162613
+          }
+        }
+      },
+      "required_n_80pct": {
+        "unadjusted": 507.0737663468174,
+        "combined_adjusted": 457.83906075553574,
+        "clinical_adjusted": 503.7797784841177
+      },
+      "saving_fraction": 0.09709574594242998,
+      "theory_saving_fraction_rho2": 0.09,
+      "analytic_required_n": {
+        "unadjusted": 502.32830299834166,
+        "adjusted": 457.1187557284909
+      }
+    },
+    "combined_rho040": {
+      "dgp_score": "score_combined",
+      "rho": 0.4,
+      "rho_label": "hypothetical",
+      "adjusted_method": "combined_adjusted",
+      "effective_rho_other_score": 0.11823448315205437,
+      "by_n": {
+        "100": {
+          "unadjusted": {
+            "rejection_rate": 0.2368,
+            "mc_se": 0.006012083831750852,
+            "mean_estimate": -0.24628686061403654,
+            "mean_se": 0.19955470663591088,
+            "mean_residual_variance": 1.0009794718971983
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.2624,
+            "mc_se": 0.006221675658534444,
+            "mean_estimate": -0.24622722836176794,
+            "mean_se": 0.18379917524489292,
+            "mean_residual_variance": 0.8400066213196308,
+            "paired_diff_vs_unadjusted": 0.0256,
+            "paired_diff_se": 0.004693967902205275
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.2368,
+            "mc_se": 0.006012083831750852,
+            "mean_estimate": -0.2464841582373848,
+            "mean_se": 0.1991215201769118,
+            "mean_residual_variance": 0.9867691249346259,
+            "paired_diff_vs_unadjusted": 0.0,
+            "paired_diff_se": 0.002466012214740359
+          }
+        },
+        "200": {
+          "unadjusted": {
+            "rejection_rate": 0.4258,
+            "mc_se": 0.00699277284058334,
+            "mean_estimate": -0.2518141055713765,
+            "mean_se": 0.1411786834161481,
+            "mean_residual_variance": 0.9992041556016688
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.485,
+            "mc_se": 0.007067885115082163,
+            "mean_estimate": -0.2508050776422764,
+            "mean_se": 0.12970809421662458,
+            "mean_residual_variance": 0.8392018631895444,
+            "paired_diff_vs_unadjusted": 0.0592,
+            "paired_diff_se": 0.005179231302749229
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.4284,
+            "mc_se": 0.006998191766449387,
+            "mean_estimate": -0.2513751123981463,
+            "mean_se": 0.14055983314290055,
+            "mean_residual_variance": 0.9852432030230716,
+            "paired_diff_vs_unadjusted": 0.0026,
+            "paired_diff_se": 0.0027640868356849863
+          }
+        },
+        "300": {
+          "unadjusted": {
+            "rejection_rate": 0.592,
+            "mc_se": 0.006950338121271511,
+            "mean_estimate": -0.2510013333902778,
+            "mean_se": 0.1153100029559809,
+            "mean_residual_variance": 0.9989838184210373
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.6566,
+            "mc_se": 0.00671530252483088,
+            "mean_estimate": -0.25101574813398075,
+            "mean_se": 0.10593726480096725,
+            "mean_residual_variance": 0.840312126215584,
+            "paired_diff_vs_unadjusted": 0.0646,
+            "paired_diff_se": 0.0052163981981854495
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.593,
+            "mc_se": 0.00694767587039004,
+            "mean_estimate": -0.25100809983074274,
+            "mean_se": 0.114710383019502,
+            "mean_residual_variance": 0.9853513210053739,
+            "paired_diff_vs_unadjusted": 0.001,
+            "paired_diff_se": 0.0027205294073123355
+          }
+        },
+        "400": {
+          "unadjusted": {
+            "rejection_rate": 0.697,
+            "mc_se": 0.006499092244306124,
+            "mean_estimate": -0.24989872604587846,
+            "mean_se": 0.09990500182342477,
+            "mean_residual_variance": 0.9993669373071572
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.7824,
+            "mc_se": 0.005835241897299545,
+            "mean_estimate": -0.25056703977031175,
+            "mean_se": 0.09165213205974848,
+            "mean_residual_variance": 0.8389356689286953,
+            "paired_diff_vs_unadjusted": 0.0854,
+            "paired_diff_se": 0.004926075643374637
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.7014,
+            "mc_se": 0.006472063658524999,
+            "mean_estimate": -0.24991163052262472,
+            "mean_se": 0.09932596070238671,
+            "mean_residual_variance": 0.9853380006814663,
+            "paired_diff_vs_unadjusted": 0.0044,
+            "paired_diff_se": 0.0026224994758245693
+          }
+        },
+        "500": {
+          "unadjusted": {
+            "rejection_rate": 0.7858,
+            "mc_se": 0.005802040330780199,
+            "mean_estimate": -0.24800794758033354,
+            "mean_se": 0.08939318037133312,
+            "mean_residual_variance": 0.9999215792332641
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.8546,
+            "mc_se": 0.0049851547618905475,
+            "mean_estimate": -0.24791654372443492,
+            "mean_se": 0.08205289934527013,
+            "mean_residual_variance": 0.8406924070064596,
+            "paired_diff_vs_unadjusted": 0.0688,
+            "paired_diff_se": 0.004337865306240273
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.79,
+            "mc_se": 0.005760208329565867,
+            "mean_estimate": -0.24779595742046617,
+            "mean_se": 0.08887233692799701,
+            "mean_residual_variance": 0.986291653404673,
+            "paired_diff_vs_unadjusted": 0.0042,
+            "paired_diff_se": 0.0024895203438229747
+          }
+        },
+        "600": {
+          "unadjusted": {
+            "rejection_rate": 0.865,
+            "mc_se": 0.004832701108076104,
+            "mean_estimate": -0.249495873467394,
+            "mean_se": 0.08161437943544293,
+            "mean_residual_variance": 0.9999974395763535
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.9156,
+            "mc_se": 0.003931326493691411,
+            "mean_estimate": -0.2494977048391941,
+            "mean_se": 0.07487584165651053,
+            "mean_residual_variance": 0.8402621478315465,
+            "paired_diff_vs_unadjusted": 0.0506,
+            "paired_diff_se": 0.003785603539573547
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.8694,
+            "mc_se": 0.004765367561899082,
+            "mean_estimate": -0.24954973527032434,
+            "mean_se": 0.08112005553889245,
+            "mean_residual_variance": 0.9862445207833018,
+            "paired_diff_vs_unadjusted": 0.0044,
+            "paired_diff_se": 0.0020583914581728657
+          }
+        }
+      },
+      "required_n_80pct": {
+        "unadjusted": 507.09572432061606,
+        "combined_adjusted": 424.479952101722,
+        "clinical_adjusted": 501.5626504723279
+      },
+      "saving_fraction": 0.162919480990653,
+      "theory_saving_fraction_rho2": 0.16000000000000003,
+      "analytic_required_n": {
+        "unadjusted": 502.32830299834166,
+        "adjusted": 421.955774518607
+      }
+    },
+    "combined_rho050": {
+      "dgp_score": "score_combined",
+      "rho": 0.5,
+      "rho_label": "hypothetical",
+      "adjusted_method": "combined_adjusted",
+      "effective_rho_other_score": 0.14779310394006795,
+      "by_n": {
+        "100": {
+          "unadjusted": {
+            "rejection_rate": 0.2436,
+            "mc_se": 0.006070569001337519,
+            "mean_estimate": -0.24894590776764247,
+            "mean_se": 0.19917630473154002,
+            "mean_residual_variance": 0.9973289879599866
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.2852,
+            "mc_se": 0.006385310642404173,
+            "mean_estimate": -0.24814219889746286,
+            "mean_se": 0.1736303076099814,
+            "mean_residual_variance": 0.749786045313593,
+            "paired_diff_vs_unadjusted": 0.0416,
+            "paired_diff_se": 0.005136065014460638
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.2434,
+            "mc_se": 0.006068878644362564,
+            "mean_estimate": -0.24885427902189,
+            "mean_se": 0.19804395858632645,
+            "mean_residual_variance": 0.9760213100752768,
+            "paired_diff_vs_unadjusted": -0.0002,
+            "paired_diff_se": 0.0026909924355258993
+          }
+        },
+        "200": {
+          "unadjusted": {
+            "rejection_rate": 0.4116,
+            "mc_se": 0.006959675854520813,
+            "mean_estimate": -0.247889407111954,
+            "mean_se": 0.14122175558297573,
+            "mean_residual_variance": 0.9998448020173236
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.5208,
+            "mc_se": 0.007064946708928525,
+            "mean_estimate": -0.24817675431777383,
+            "mean_se": 0.12277892542230602,
+            "mean_residual_variance": 0.751786336423006,
+            "paired_diff_vs_unadjusted": 0.1092,
+            "paired_diff_se": 0.0059482895381517825
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.4204,
+            "mc_se": 0.006980885903665809,
+            "mean_estimate": -0.24719924860384018,
+            "mean_se": 0.14007408824995196,
+            "mean_residual_variance": 0.978682047790906,
+            "paired_diff_vs_unadjusted": 0.0088,
+            "paired_diff_se": 0.003272102279982417
+          }
+        },
+        "300": {
+          "unadjusted": {
+            "rejection_rate": 0.5896,
+            "mc_se": 0.0069566060690540756,
+            "mean_estimate": -0.2513846090867766,
+            "mean_se": 0.11520751066528241,
+            "mean_residual_variance": 0.9972723427093854
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.709,
+            "mc_se": 0.006423690528037602,
+            "mean_estimate": -0.2507574773582946,
+            "mean_se": 0.10005093335374052,
+            "mean_residual_variance": 0.7495924356466477,
+            "paired_diff_vs_unadjusted": 0.1194,
+            "paired_diff_se": 0.005844275755970312
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.602,
+            "mc_se": 0.006922369536509879,
+            "mean_estimate": -0.25116295369393427,
+            "mean_se": 0.11415524639874991,
+            "mean_residual_variance": 0.9758399255015422,
+            "paired_diff_vs_unadjusted": 0.0124,
+            "paired_diff_se": 0.0030283794703509807
+          }
+        },
+        "400": {
+          "unadjusted": {
+            "rejection_rate": 0.7238,
+            "mc_se": 0.006323188436224244,
+            "mean_estimate": -0.25314577156540674,
+            "mean_se": 0.09985189509259504,
+            "mean_residual_variance": 0.998408305150177
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.827,
+            "mc_se": 0.005349224242822506,
+            "mean_estimate": -0.25132458765352167,
+            "mean_se": 0.08660981750174253,
+            "mean_residual_variance": 0.7492003562202685,
+            "paired_diff_vs_unadjusted": 0.1032,
+            "paired_diff_se": 0.005324999823908441
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.7278,
+            "mc_se": 0.00629455574286224,
+            "mean_estimate": -0.2531322961278355,
+            "mean_se": 0.09887287477720838,
+            "mean_residual_variance": 0.9764479794140588,
+            "paired_diff_vs_unadjusted": 0.004,
+            "paired_diff_se": 0.0027709809936434836
+          }
+        },
+        "500": {
+          "unadjusted": {
+            "rejection_rate": 0.7932,
+            "mc_se": 0.005727717870146888,
+            "mean_estimate": -0.24926427144403143,
+            "mean_se": 0.08936825020688145,
+            "mean_residual_variance": 0.9994593035993791
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.8976,
+            "mc_se": 0.0042875223614577225,
+            "mean_estimate": -0.24937645203246483,
+            "mean_se": 0.07748380622556007,
+            "mean_residual_variance": 0.7496959848205061,
+            "paired_diff_vs_unadjusted": 0.1044,
+            "paired_diff_se": 0.004905603019833304
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.799,
+            "mc_se": 0.005667433281477603,
+            "mean_estimate": -0.2496162827840058,
+            "mean_se": 0.08850153592046264,
+            "mean_residual_variance": 0.9781852328121927,
+            "paired_diff_vs_unadjusted": 0.0058,
+            "paired_diff_se": 0.0026897432858525284
+          }
+        },
+        "600": {
+          "unadjusted": {
+            "rejection_rate": 0.866,
+            "mc_se": 0.004817551245186708,
+            "mean_estimate": -0.25078626955766703,
+            "mean_se": 0.08155662539170944,
+            "mean_residual_variance": 0.9986671262026925
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.9452,
+            "mc_se": 0.003218600938296016,
+            "mean_estimate": -0.2511400346850786,
+            "mean_se": 0.07074614440640542,
+            "mean_residual_variance": 0.7501487509411718,
+            "paired_diff_vs_unadjusted": 0.0792,
+            "paired_diff_se": 0.004121755666455108
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.8726,
+            "mc_se": 0.0047152781466208325,
+            "mean_estimate": -0.25069580707013284,
+            "mean_se": 0.08073399810636807,
+            "mean_residual_variance": 0.9769389930066807,
+            "paired_diff_vs_unadjusted": 0.0066,
+            "paired_diff_se": 0.002179962946402883
+          }
+        }
+      },
+      "required_n_80pct": {
+        "unadjusted": 498.93673008460064,
+        "combined_adjusted": 376.2835422622273,
+        "clinical_adjusted": 489.9319326402194
+      },
+      "saving_fraction": 0.2458291411048773,
+      "theory_saving_fraction_rho2": 0.25,
+      "analytic_required_n": {
+        "unadjusted": 502.32830299834166,
+        "adjusted": 376.7462272487562
+      }
+    },
+    "clinical_rho020": {
+      "dgp_score": "score_clinical",
+      "rho": 0.2,
+      "rho_label": "empirically anchored",
+      "adjusted_method": "clinical_adjusted",
+      "effective_rho_other_score": 0.059117241576027185,
+      "by_n": {
+        "100": {
+          "unadjusted": {
+            "rejection_rate": 0.236,
+            "mc_se": 0.0060050645292119885,
+            "mean_estimate": -0.2499982080325941,
+            "mean_se": 0.1990819737449252,
+            "mean_residual_variance": 0.995893560019747
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.2314,
+            "mc_se": 0.005964126759216306,
+            "mean_estimate": -0.24977529167696244,
+            "mean_se": 0.1997520212261484,
+            "mean_residual_variance": 0.9926905090193875,
+            "paired_diff_vs_unadjusted": -0.0046,
+            "paired_diff_se": 0.0020679998367178205
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.2416,
+            "mc_se": 0.0060535847231206735,
+            "mean_estimate": -0.2501546691322981,
+            "mean_se": 0.19613321507584958,
+            "mean_residual_variance": 0.9568053362415107,
+            "paired_diff_vs_unadjusted": 0.0056,
+            "paired_diff_se": 0.0031105727981557553
+          }
+        },
+        "200": {
+          "unadjusted": {
+            "rejection_rate": 0.4142,
+            "mc_se": 0.006966180589103328,
+            "mean_estimate": -0.2477300580689729,
+            "mean_se": 0.14111326550721634,
+            "mean_residual_variance": 0.9981771049253859
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.4144,
+            "mc_se": 0.006966672663474293,
+            "mean_estimate": -0.24770100158658034,
+            "mean_se": 0.1412437086906622,
+            "mean_residual_variance": 0.9950178803796874,
+            "paired_diff_vs_unadjusted": 0.0002,
+            "paired_diff_se": 0.0022362898288101406
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.4284,
+            "mc_se": 0.006998191766449387,
+            "mean_estimate": -0.2479186534932752,
+            "mean_se": 0.13864994294188376,
+            "mean_residual_variance": 0.9587604176689464,
+            "paired_diff_vs_unadjusted": 0.0142,
+            "paired_diff_se": 0.00363349865315683
+          }
+        },
+        "300": {
+          "unadjusted": {
+            "rejection_rate": 0.5772,
+            "mc_se": 0.0069862745437035325,
+            "mean_estimate": -0.2505177152976396,
+            "mean_se": 0.11538109996120206,
+            "mean_residual_variance": 1.0001727833803684
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.5784,
+            "mc_se": 0.006983601363193635,
+            "mean_estimate": -0.2505351026762546,
+            "mean_se": 0.11536657339309588,
+            "mean_residual_variance": 0.9965382463990813,
+            "paired_diff_vs_unadjusted": 0.0012,
+            "paired_diff_se": 0.0019597142893848594
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.5928,
+            "mc_se": 0.006948210704922527,
+            "mean_estimate": -0.25038408511459015,
+            "mean_se": 0.11325575130660882,
+            "mean_residual_variance": 0.9603784164584355,
+            "paired_diff_vs_unadjusted": 0.0156,
+            "paired_diff_se": 0.0034689673891446994
+          }
+        },
+        "400": {
+          "unadjusted": {
+            "rejection_rate": 0.7112,
+            "mc_se": 0.006409283267261636,
+            "mean_estimate": -0.2514098177598112,
+            "mean_se": 0.0998149550091424,
+            "mean_residual_variance": 0.997598382598988
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.7112,
+            "mc_se": 0.006409283267261636,
+            "mean_estimate": -0.2514487422435348,
+            "mean_se": 0.0997724630527879,
+            "mean_residual_variance": 0.9941897990717969,
+            "paired_diff_vs_unadjusted": 0.0,
+            "paired_diff_se": 0.0017890332942753205
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.73,
+            "mc_se": 0.006278534860936905,
+            "mean_estimate": -0.2508037569703991,
+            "mean_se": 0.09793575740493714,
+            "mean_residual_variance": 0.9580291037011278,
+            "paired_diff_vs_unadjusted": 0.0188,
+            "paired_diff_se": 0.003348365916512437
+          }
+        },
+        "500": {
+          "unadjusted": {
+            "rejection_rate": 0.792,
+            "mc_se": 0.00573996515668867,
+            "mean_estimate": -0.2505291666340523,
+            "mean_se": 0.08944300421807307,
+            "mean_residual_variance": 1.0009769360765575
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.7944,
+            "mc_se": 0.00571539394967661,
+            "mean_estimate": -0.2504373070851797,
+            "mean_se": 0.08937538087253932,
+            "mean_residual_variance": 0.9974251790600174,
+            "paired_diff_vs_unadjusted": 0.0024,
+            "paired_diff_se": 0.0015997999474854333
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.8148,
+            "mc_se": 0.00549365015267627,
+            "mean_estimate": -0.2502002786886406,
+            "mean_se": 0.08771448007008374,
+            "mean_residual_variance": 0.9608061248652422,
+            "paired_diff_vs_unadjusted": 0.0228,
+            "paired_diff_se": 0.002962733122897083
+          }
+        },
+        "600": {
+          "unadjusted": {
+            "rejection_rate": 0.8572,
+            "mc_se": 0.004947891672217573,
+            "mean_estimate": -0.24867511685262503,
+            "mean_se": 0.0816367890560708,
+            "mean_residual_variance": 1.0005103789657963
+          },
+          "combined_adjusted": {
+            "rejection_rate": 0.8598,
+            "mc_se": 0.004910070467926096,
+            "mean_estimate": -0.2486211538964787,
+            "mean_se": 0.08155706559368256,
+            "mean_residual_variance": 0.9968661001585024,
+            "paired_diff_vs_unadjusted": 0.0026,
+            "paired_diff_se": 0.0015359426499595588
+          },
+          "clinical_adjusted": {
+            "rejection_rate": 0.8744,
+            "mc_se": 0.004686675580835525,
+            "mean_estimate": -0.2487627942565616,
+            "mean_se": 0.08006197008351244,
+            "mean_residual_variance": 0.960665382636907,
+            "paired_diff_vs_unadjusted": 0.0172,
+            "paired_diff_se": 0.0027753148424088576
+          }
+        }
+      },
+      "required_n_80pct": {
+        "unadjusted": 508.45494153036896,
+        "combined_adjusted": 505.4115735227676,
+        "clinical_adjusted": 483.3754701592571
+      },
+      "saving_fraction": 0.04932486504237055,
+      "theory_saving_fraction_rho2": 0.04000000000000001,
+      "analytic_required_n": {
+        "unadjusted": 502.32830299834166,
+        "adjusted": 482.235170878408
+      }
+    }
+  },
+  "null_type1": {
+    "rho0.3_n200": {
+      "unadjusted": {
+        "rejection_rate": 0.0514,
+        "mc_se": 0.0031227564746550444
+      },
+      "combined_adjusted": {
+        "rejection_rate": 0.0504,
+        "mc_se": 0.0030938597253269257
+      },
+      "clinical_adjusted": {
+        "rejection_rate": 0.0518,
+        "mc_se": 0.003134222710657301
+      }
+    },
+    "rho0.3_n400": {
+      "unadjusted": {
+        "rejection_rate": 0.053,
+        "mc_se": 0.003168311853337673
+      },
+      "combined_adjusted": {
+        "rejection_rate": 0.0524,
+        "mc_se": 0.003151324800778238
+      },
+      "clinical_adjusted": {
+        "rejection_rate": 0.0516,
+        "mc_se": 0.0031284961243383375
+      }
+    },
+    "rho0.5_n200": {
+      "unadjusted": {
+        "rejection_rate": 0.0504,
+        "mc_se": 0.0030938597253269257
+      },
+      "combined_adjusted": {
+        "rejection_rate": 0.0488,
+        "mc_se": 0.00304691844328003
+      },
+      "clinical_adjusted": {
+        "rejection_rate": 0.0514,
+        "mc_se": 0.0031227564746550444
+      }
+    },
+    "rho0.5_n400": {
+      "unadjusted": {
+        "rejection_rate": 0.0536,
+        "mc_se": 0.003185185708871619
+      },
+      "combined_adjusted": {
+        "rejection_rate": 0.0506,
+        "mc_se": 0.0030996657884359083
+      },
+      "clinical_adjusted": {
+        "rejection_rate": 0.0544,
+        "mc_se": 0.0032075111847038036
+      }
+    }
+  },
+  "runtime_seconds": 12.3
+}

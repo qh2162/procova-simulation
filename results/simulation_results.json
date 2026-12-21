@@ -1,0 +1,1010 @@
+{
+ "score_info": {
+  "score_clinical": {
+   "n_features": 5,
+   "chosen_lambdas": [
+    1.0,
+    0.1,
+    0.1,
+    1.0,
+    1.0
+   ],
+   "oof_c_index": 0.549449403036977
+  },
+  "score_combined": {
+   "n_features": 51,
+   "chosen_lambdas": [
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0,
+    100.0
+   ],
+   "oof_c_index": 0.5920134461574128
+  }
+ },
+ "gamma": {
+  "score_combined": {
+   "gamma": 0.2796246245644448,
+   "se": 0.05648546188660649
+  },
+  "score_clinical": {
+   "gamma": 0.16619104504384896,
+   "se": 0.054949706705107876
+  }
+ },
+ "scenarios": {
+  "main": {
+   "dgp_score": "score_combined",
+   "gamma_scale": 1.0,
+   "hr": 0.75,
+   "reps": 5000,
+   "by_n": {
+    "200": {
+     "unadjusted": {
+      "rejection_rate": 0.3406,
+      "rejection_mc_se": 0.006702113696439356,
+      "mean_log_hr": -0.2786992157884928,
+      "mean_hr": 0.7567674926992556,
+      "empirical_sd_log_hr": 0.1792868733681622,
+      "mean_se": 0.18003369180104362
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.3428,
+      "rejection_mc_se": 0.006712498193668285,
+      "mean_log_hr": -0.2802865031371791,
+      "mean_hr": 0.7555672380587016,
+      "empirical_sd_log_hr": 0.1801179285810134,
+      "mean_se": 0.18067173824818833,
+      "paired_diff_vs_unadjusted": 0.0022,
+      "paired_diff_se": 0.002181738755396566
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.359,
+      "rejection_mc_se": 0.006784084315513774,
+      "mean_log_hr": -0.2886449942785518,
+      "mean_hr": 0.7492781562252605,
+      "empirical_sd_log_hr": 0.18066569530602575,
+      "mean_se": 0.1809005697986898,
+      "paired_diff_vs_unadjusted": 0.0184,
+      "paired_diff_se": 0.003910926625419337
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.3794,
+      "rejection_mc_se": 0.00686229757442797,
+      "mean_log_hr": -0.2833247560545421,
+      "mean_hr": 0.7532751174776369,
+      "empirical_sd_log_hr": 0.16835393856553113,
+      "mean_se": 0.17058276343226095
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.3974,
+      "rejection_mc_se": 0.0069205959280975215,
+      "mean_log_hr": -0.29116278833901904,
+      "mean_hr": 0.7473940010865373,
+      "empirical_sd_log_hr": 0.1708956149450924,
+      "mean_se": 0.17147267530859472,
+      "paired_diff_vs_enrich_unadjusted": 0.018,
+      "paired_diff_se": 0.0036246141264296124
+     },
+     "_events": {
+      "mean_events": 125.2576,
+      "mean_events_enrich": 139.316,
+      "event_fraction": 0.626288,
+      "event_fraction_enrich": 0.69658
+     }
+    },
+    "300": {
+     "unadjusted": {
+      "rejection_rate": 0.467,
+      "rejection_mc_se": 0.007055650218087628,
+      "mean_log_hr": -0.2758950470494233,
+      "mean_hr": 0.7588925745966152,
+      "empirical_sd_log_hr": 0.14751771823162593,
+      "mean_se": 0.14685451211724757
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.4666,
+      "rejection_mc_se": 0.007055273772150873,
+      "mean_log_hr": -0.2770527746541472,
+      "mean_hr": 0.7580144921022332,
+      "empirical_sd_log_hr": 0.1481373848495331,
+      "mean_se": 0.14718545756137022,
+      "paired_diff_vs_unadjusted": -0.0004,
+      "paired_diff_se": 0.0021911020482024857
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.4918,
+      "rejection_mc_se": 0.007070116830717863,
+      "mean_log_hr": -0.2858746667795719,
+      "mean_hr": 0.7513567800107493,
+      "empirical_sd_log_hr": 0.14860304099938193,
+      "mean_se": 0.1473337140266733,
+      "paired_diff_vs_unadjusted": 0.0248,
+      "paired_diff_se": 0.004064516706720719
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.5266,
+      "rejection_mc_se": 0.007061054312211456,
+      "mean_log_hr": -0.2798128736474426,
+      "mean_hr": 0.7559251817437762,
+      "empirical_sd_log_hr": 0.14120317085232625,
+      "mean_se": 0.13917386185955735
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.5398,
+      "rejection_mc_se": 0.0070486305052825686,
+      "mean_log_hr": -0.28742551379246123,
+      "mean_hr": 0.7501924436799805,
+      "empirical_sd_log_hr": 0.14226496477877032,
+      "mean_se": 0.1396698971505808,
+      "paired_diff_vs_enrich_unadjusted": 0.0132,
+      "paired_diff_se": 0.003779948359689638
+     },
+     "_events": {
+      "mean_events": 187.8018,
+      "mean_events_enrich": 208.8638,
+      "event_fraction": 0.626006,
+      "event_fraction_enrich": 0.6962126666666667
+     }
+    },
+    "400": {
+     "unadjusted": {
+      "rejection_rate": 0.5904,
+      "rejection_mc_se": 0.006954535786089536,
+      "mean_log_hr": -0.2772144277304163,
+      "mean_hr": 0.7578919666313048,
+      "empirical_sd_log_hr": 0.12750243597220823,
+      "mean_se": 0.12706270129092725
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.5932,
+      "rejection_mc_se": 0.006947139843129689,
+      "mean_log_hr": -0.27859009173199467,
+      "mean_hr": 0.756850078743865,
+      "empirical_sd_log_hr": 0.12789838520421187,
+      "mean_se": 0.12727627597252675,
+      "paired_diff_vs_unadjusted": 0.0028,
+      "paired_diff_se": 0.0022626214644032344
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.6272,
+      "rejection_mc_se": 0.0068384232100682394,
+      "mean_log_hr": -0.2883604817840169,
+      "mean_hr": 0.7494913655515091,
+      "empirical_sd_log_hr": 0.12799655944775648,
+      "mean_se": 0.12739264400583417,
+      "paired_diff_vs_unadjusted": 0.0368,
+      "paired_diff_se": 0.0040561610530768745
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.651,
+      "rejection_mc_se": 0.0067409049837540355,
+      "mean_log_hr": -0.2813942937038554,
+      "mean_hr": 0.754730691244776,
+      "empirical_sd_log_hr": 0.12066209624335499,
+      "mean_se": 0.12044447121743379
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.6714,
+      "rejection_mc_se": 0.006642620567215924,
+      "mean_log_hr": -0.2892221530211622,
+      "mean_hr": 0.7488458285595953,
+      "empirical_sd_log_hr": 0.12079853658855023,
+      "mean_se": 0.12077556221187374,
+      "paired_diff_vs_enrich_unadjusted": 0.0204,
+      "paired_diff_se": 0.003698581336239634
+     },
+     "_events": {
+      "mean_events": 250.599,
+      "mean_events_enrich": 278.5934,
+      "event_fraction": 0.6264974999999999,
+      "event_fraction_enrich": 0.6964834999999999
+     }
+    },
+    "600": {
+     "unadjusted": {
+      "rejection_rate": 0.7676,
+      "rejection_mc_se": 0.005973110412507038,
+      "mean_log_hr": -0.2781859671595783,
+      "mean_hr": 0.7571560022697642,
+      "empirical_sd_log_hr": 0.10370558178873404,
+      "mean_se": 0.10371838669683635
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.769,
+      "rejection_mc_se": 0.005960520111533892,
+      "mean_log_hr": -0.27914706440306647,
+      "mean_hr": 0.7564286513065834,
+      "empirical_sd_log_hr": 0.10370992481520636,
+      "mean_se": 0.1038374691031099,
+      "paired_diff_vs_unadjusted": 0.0014,
+      "paired_diff_se": 0.0018221613689272645
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.792,
+      "rejection_mc_se": 0.00573996515668867,
+      "mean_log_hr": -0.2874360675468813,
+      "mean_hr": 0.7501845263749408,
+      "empirical_sd_log_hr": 0.10348949296826505,
+      "mean_se": 0.10389848555547242,
+      "paired_diff_vs_unadjusted": 0.0244,
+      "paired_diff_se": 0.0034122216591731354
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.8172,
+      "rejection_mc_se": 0.005465970362158946,
+      "mean_log_hr": -0.28010037505330954,
+      "mean_hr": 0.7557078834295768,
+      "empirical_sd_log_hr": 0.098925039257995,
+      "mean_se": 0.09828985801444681
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.8338,
+      "rejection_mc_se": 0.005264552402626457,
+      "mean_log_hr": -0.28704339168637844,
+      "mean_hr": 0.7504791635740429,
+      "empirical_sd_log_hr": 0.09931195531373979,
+      "mean_se": 0.09847843701852203,
+      "paired_diff_vs_enrich_unadjusted": 0.0166,
+      "paired_diff_se": 0.002909739046076684
+     },
+     "_events": {
+      "mean_events": 375.6616,
+      "mean_events_enrich": 417.9058,
+      "event_fraction": 0.6261026666666667,
+      "event_fraction_enrich": 0.6965096666666667
+     }
+    },
+    "800": {
+     "unadjusted": {
+      "rejection_rate": 0.8834,
+      "rejection_mc_se": 0.004538820110998012,
+      "mean_log_hr": -0.2791734061064796,
+      "mean_hr": 0.7564087259498325,
+      "empirical_sd_log_hr": 0.08803523408040785,
+      "mean_se": 0.08979843016638671
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.8828,
+      "rejection_mc_se": 0.0045489374583522245,
+      "mean_log_hr": -0.2800612451587969,
+      "mean_hr": 0.7557374547778959,
+      "empirical_sd_log_hr": 0.08838137675660927,
+      "mean_se": 0.08987624437463712,
+      "paired_diff_vs_unadjusted": -0.0006,
+      "paired_diff_se": 0.0014001143039097923
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.8988,
+      "rejection_mc_se": 0.004265174322346039,
+      "mean_log_hr": -0.28797306725509453,
+      "mean_hr": 0.7497817856486758,
+      "empirical_sd_log_hr": 0.08864105843879948,
+      "mean_se": 0.0899237952266688,
+      "paired_diff_vs_unadjusted": 0.0154,
+      "paired_diff_se": 0.0027989524517157117
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.9144,
+      "rejection_mc_se": 0.00395658034165869,
+      "mean_log_hr": -0.28133054204763674,
+      "mean_hr": 0.7547788081100905,
+      "empirical_sd_log_hr": 0.0855171972467572,
+      "mean_se": 0.0851214790802509
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.9226,
+      "rejection_mc_se": 0.0037791332339572265,
+      "mean_log_hr": -0.2883133975748162,
+      "mean_hr": 0.7495266555905541,
+      "empirical_sd_log_hr": 0.08601351179712695,
+      "mean_se": 0.08525003823058129,
+      "paired_diff_vs_enrich_unadjusted": 0.0082,
+      "paired_diff_se": 0.0022332822280002993
+     },
+     "_events": {
+      "mean_events": 500.8944,
+      "mean_events_enrich": 556.9692,
+      "event_fraction": 0.6261180000000001,
+      "event_fraction_enrich": 0.6962115
+     }
+    },
+    "1000": {
+     "unadjusted": {
+      "rejection_rate": 0.9358,
+      "rejection_mc_se": 0.003466362935412275,
+      "mean_log_hr": -0.27955812102735733,
+      "mean_hr": 0.7561177801958524,
+      "empirical_sd_log_hr": 0.08043112634981757,
+      "mean_se": 0.08029583234854115
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.9386,
+      "rejection_mc_se": 0.003394997496317192,
+      "mean_log_hr": -0.28040535057416877,
+      "mean_hr": 0.7554774461648589,
+      "empirical_sd_log_hr": 0.0804361029863928,
+      "mean_se": 0.08035178062722326,
+      "paired_diff_vs_unadjusted": 0.0028,
+      "paired_diff_se": 0.0011656344799070375
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.9516,
+      "rejection_mc_se": 0.0030350433275325743,
+      "mean_log_hr": -0.2890593581938731,
+      "mean_hr": 0.7489677467104746,
+      "empirical_sd_log_hr": 0.08057091435533814,
+      "mean_se": 0.08039408462541997,
+      "paired_diff_vs_unadjusted": 0.0158,
+      "paired_diff_se": 0.002330484548682168
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.957,
+      "rejection_mc_se": 0.00286883251515316,
+      "mean_log_hr": -0.28201039946138895,
+      "mean_hr": 0.7542658405338167,
+      "empirical_sd_log_hr": 0.07670108042621357,
+      "mean_se": 0.07613905419911518
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.9636,
+      "rejection_mc_se": 0.0026485860378700175,
+      "mean_log_hr": -0.2888133225647703,
+      "mean_hr": 0.7491520421319046,
+      "empirical_sd_log_hr": 0.0768324108534007,
+      "mean_se": 0.07623599386292512,
+      "paired_diff_vs_enrich_unadjusted": 0.0066,
+      "paired_diff_se": 0.0016828114484023974
+     },
+     "_events": {
+      "mean_events": 626.267,
+      "mean_events_enrich": 695.9558,
+      "event_fraction": 0.626267,
+      "event_fraction_enrich": 0.6959557999999999
+     }
+    }
+   }
+  },
+  "null": {
+   "dgp_score": "score_combined",
+   "gamma_scale": 1.0,
+   "hr": 1.0,
+   "reps": 5000,
+   "by_n": {
+    "400": {
+     "unadjusted": {
+      "rejection_rate": 0.053,
+      "rejection_mc_se": 0.003168311853337673,
+      "mean_log_hr": 0.0021562344009623453,
+      "mean_hr": 1.0021585607461063,
+      "empirical_sd_log_hr": 0.12269040413524394,
+      "mean_se": 0.1217317527260258
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.0522,
+      "rejection_mc_se": 0.003145636978419474,
+      "mean_log_hr": 0.002244023182163069,
+      "mean_hr": 1.00224654288659,
+      "empirical_sd_log_hr": 0.1230122635683473,
+      "mean_se": 0.12195459777504956,
+      "paired_diff_vs_unadjusted": -0.0008,
+      "paired_diff_se": 0.001232954190230538
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.0508,
+      "rejection_mc_se": 0.0031054584202658392,
+      "mean_log_hr": 0.0023079070554384855,
+      "mean_hr": 1.0023105723229289,
+      "empirical_sd_log_hr": 0.12277503385226786,
+      "mean_se": 0.12200988532295334,
+      "paired_diff_vs_unadjusted": -0.0022,
+      "paired_diff_se": 0.002218110908678968
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.0504,
+      "rejection_mc_se": 0.0030938597253269257,
+      "mean_log_hr": 0.00014856416371139886,
+      "mean_hr": 1.0001485751999133,
+      "empirical_sd_log_hr": 0.11805828029626822,
+      "mean_se": 0.11592371352230692
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.0508,
+      "rejection_mc_se": 0.0031054584202658392,
+      "mean_log_hr": 0.00015698260130873223,
+      "mean_hr": 1.0001569949237221,
+      "empirical_sd_log_hr": 0.11847475142633154,
+      "mean_se": 0.1162151403966483,
+      "paired_diff_vs_enrich_unadjusted": 0.0004,
+      "paired_diff_se": 0.002059324200613552
+     },
+     "_events": {
+      "mean_events": 270.733,
+      "mean_events_enrich": 298.454,
+      "event_fraction": 0.6768325000000001,
+      "event_fraction_enrich": 0.746135
+     }
+    },
+    "800": {
+     "unadjusted": {
+      "rejection_rate": 0.0494,
+      "rejection_mc_se": 0.003064625262572897,
+      "mean_log_hr": 0.002128500171869168,
+      "mean_hr": 1.0021307670364152,
+      "empirical_sd_log_hr": 0.08549964491965885,
+      "mean_se": 0.08602519144919149
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.0484,
+      "rejection_mc_se": 0.0030350433275325743,
+      "mean_log_hr": 0.0021792527929855266,
+      "mean_hr": 1.002181629090224,
+      "empirical_sd_log_hr": 0.08544629173664098,
+      "mean_se": 0.086099117052739,
+      "paired_diff_vs_unadjusted": -0.001,
+      "paired_diff_se": 0.0011489403869664257
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.047,
+      "rejection_mc_se": 0.002993025225419926,
+      "mean_log_hr": 0.0020647452688520316,
+      "mean_hr": 1.0020668783231832,
+      "empirical_sd_log_hr": 0.08541201469454412,
+      "mean_se": 0.08612457303312712,
+      "paired_diff_vs_unadjusted": -0.0024,
+      "paired_diff_se": 0.0022090323593811296
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.05,
+      "rejection_mc_se": 0.0030822070014844883,
+      "mean_log_hr": 0.0005735890376002651,
+      "mean_hr": 1.0005737535712491,
+      "empirical_sd_log_hr": 0.08258077100614716,
+      "mean_se": 0.08194300633065363
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.052,
+      "rejection_mc_se": 0.003139936305086458,
+      "mean_log_hr": 0.0007204933057709163,
+      "mean_hr": 1.0007207529234199,
+      "empirical_sd_log_hr": 0.08265566029083656,
+      "mean_se": 0.0820487242312187,
+      "paired_diff_vs_enrich_unadjusted": 0.002,
+      "paired_diff_se": 0.0019999999999999996
+     },
+     "_events": {
+      "mean_events": 541.3158,
+      "mean_events_enrich": 596.503,
+      "event_fraction": 0.6766447499999999,
+      "event_fraction_enrich": 0.7456287500000001
+     }
+    }
+   }
+  },
+  "hr070": {
+   "dgp_score": "score_combined",
+   "gamma_scale": 1.0,
+   "hr": 0.7,
+   "reps": 2000,
+   "by_n": {
+    "200": {
+     "unadjusted": {
+      "rejection_rate": 0.478,
+      "rejection_mc_se": 0.0111695120752878,
+      "mean_log_hr": -0.3518588171971481,
+      "mean_hr": 0.7033794200445764,
+      "empirical_sd_log_hr": 0.17806846058637382,
+      "mean_se": 0.18224323989534266
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.4855,
+      "rejection_mc_se": 0.011175637565705143,
+      "mean_log_hr": -0.35371388096381856,
+      "mean_hr": 0.702075815876496,
+      "empirical_sd_log_hr": 0.17911350712450586,
+      "mean_se": 0.18286575944537822,
+      "paired_diff_vs_unadjusted": 0.0075,
+      "paired_diff_se": 0.004028646173964338
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.502,
+      "rejection_mc_se": 0.011180250444422075,
+      "mean_log_hr": -0.36357093703087434,
+      "mean_hr": 0.6951894107943035,
+      "empirical_sd_log_hr": 0.18001555501037167,
+      "mean_se": 0.18312446773370372,
+      "paired_diff_vs_unadjusted": 0.024,
+      "paired_diff_se": 0.0064212628281479075
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.5265,
+      "rejection_mc_se": 0.011164626057329463,
+      "mean_log_hr": -0.3515789192454531,
+      "mean_hr": 0.703576322058461,
+      "empirical_sd_log_hr": 0.17373657587050526,
+      "mean_se": 0.17248911374576245
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.547,
+      "rejection_mc_se": 0.011130835548151809,
+      "mean_log_hr": -0.3610896703536588,
+      "mean_hr": 0.6969165029156283,
+      "empirical_sd_log_hr": 0.17519216306982494,
+      "mean_se": 0.1733932509022816,
+      "paired_diff_vs_enrich_unadjusted": 0.0205,
+      "paired_diff_se": 0.005527671532959256
+     },
+     "_events": {
+      "mean_events": 122.8885,
+      "mean_events_enrich": 136.8885,
+      "event_fraction": 0.6144425,
+      "event_fraction_enrich": 0.6844425
+     }
+    },
+    "300": {
+     "unadjusted": {
+      "rejection_rate": 0.6475,
+      "rejection_mc_se": 0.01068278404724162,
+      "mean_log_hr": -0.3453690471948904,
+      "mean_hr": 0.7079590349553863,
+      "empirical_sd_log_hr": 0.14795976872813724,
+      "mean_se": 0.14849870631399836
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.6465,
+      "rejection_mc_se": 0.010689662062011128,
+      "mean_log_hr": -0.3468340235750136,
+      "mean_hr": 0.7069226510154316,
+      "empirical_sd_log_hr": 0.14868646852176418,
+      "mean_se": 0.14883018557549293,
+      "paired_diff_vs_unadjusted": -0.001,
+      "paired_diff_se": 0.0033919393606479985
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.679,
+      "rejection_mc_se": 0.01043932469080256,
+      "mean_log_hr": -0.35799691032334474,
+      "mean_hr": 0.6990752349196225,
+      "empirical_sd_log_hr": 0.14861262912359707,
+      "mean_se": 0.1490105664919605,
+      "paired_diff_vs_unadjusted": 0.0315,
+      "paired_diff_se": 0.006105121723244165
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.7,
+      "rejection_mc_se": 0.010246950765959599,
+      "mean_log_hr": -0.3502691861133908,
+      "mean_hr": 0.704498422999658,
+      "empirical_sd_log_hr": 0.1414522194820456,
+      "mean_se": 0.14071322091307711
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.718,
+      "rejection_mc_se": 0.010061709596286309,
+      "mean_log_hr": -0.359276963027198,
+      "mean_hr": 0.6981809542602639,
+      "empirical_sd_log_hr": 0.14068657143686916,
+      "mean_se": 0.14123542159236496,
+      "paired_diff_vs_enrich_unadjusted": 0.018,
+      "paired_diff_se": 0.005688073231643934
+     },
+     "_events": {
+      "mean_events": 184.5315,
+      "mean_events_enrich": 205.2215,
+      "event_fraction": 0.615105,
+      "event_fraction_enrich": 0.6840716666666666
+     }
+    },
+    "400": {
+     "unadjusted": {
+      "rejection_rate": 0.765,
+      "rejection_mc_se": 0.009480901855836289,
+      "mean_log_hr": -0.3436709225841758,
+      "mean_hr": 0.7091622589390137,
+      "empirical_sd_log_hr": 0.13117313590566015,
+      "mean_se": 0.12863793164959758
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.771,
+      "rejection_mc_se": 0.009395717109406817,
+      "mean_log_hr": -0.34487707563082937,
+      "mean_hr": 0.7083074163589497,
+      "empirical_sd_log_hr": 0.1317521892163623,
+      "mean_se": 0.12885319175823468,
+      "paired_diff_vs_unadjusted": 0.006,
+      "paired_diff_se": 0.0032384013991182295
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.7885,
+      "rejection_mc_se": 0.00913147715323211,
+      "mean_log_hr": -0.3561020925641707,
+      "mean_hr": 0.700401110839672,
+      "empirical_sd_log_hr": 0.13214262519387224,
+      "mean_se": 0.12898762038874637,
+      "paired_diff_vs_unadjusted": 0.0235,
+      "paired_diff_se": 0.005290356219997594
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.822,
+      "rejection_mc_se": 0.00855324499824482,
+      "mean_log_hr": -0.3474571994683887,
+      "mean_hr": 0.7064822510983962,
+      "empirical_sd_log_hr": 0.1209599267326819,
+      "mean_se": 0.12178442023935249
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.836,
+      "rejection_mc_se": 0.0082796135175502,
+      "mean_log_hr": -0.35663476642449665,
+      "mean_hr": 0.7000281248249539,
+      "empirical_sd_log_hr": 0.12190637913186884,
+      "mean_se": 0.12212694018380682,
+      "paired_diff_vs_enrich_unadjusted": 0.014,
+      "paired_diff_se": 0.004573013910771982
+     },
+     "_events": {
+      "mean_events": 245.629,
+      "mean_events_enrich": 273.6365,
+      "event_fraction": 0.6140725,
+      "event_fraction_enrich": 0.68409125
+     }
+    },
+    "600": {
+     "unadjusted": {
+      "rejection_rate": 0.9015,
+      "rejection_mc_se": 0.0066632480818291625,
+      "mean_log_hr": -0.3450417015833489,
+      "mean_hr": 0.7081908201734973,
+      "empirical_sd_log_hr": 0.1080306314300966,
+      "mean_se": 0.10486658200923386
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.903,
+      "rejection_mc_se": 0.006617816860566631,
+      "mean_log_hr": -0.34686116252028015,
+      "mean_hr": 0.7069034661406278,
+      "empirical_sd_log_hr": 0.10881124799188255,
+      "mean_se": 0.10498909308640261,
+      "paired_diff_vs_unadjusted": 0.0015,
+      "paired_diff_se": 0.002398280816634641
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.918,
+      "rejection_mc_se": 0.006134981662564281,
+      "mean_log_hr": -0.3574072633014812,
+      "mean_hr": 0.699487564102342,
+      "empirical_sd_log_hr": 0.10878765881859569,
+      "mean_se": 0.10507259615301492,
+      "paired_diff_vs_unadjusted": 0.0165,
+      "paired_diff_se": 0.00442986307276215
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.941,
+      "rejection_mc_se": 0.005268728499363013,
+      "mean_log_hr": -0.3479725268242338,
+      "mean_hr": 0.7061182752593944,
+      "empirical_sd_log_hr": 0.09923714994808962,
+      "mean_se": 0.09934081983693344
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.946,
+      "rejection_mc_se": 0.005053909377897473,
+      "mean_log_hr": -0.35633550570258876,
+      "mean_hr": 0.7002376470962743,
+      "empirical_sd_log_hr": 0.0997265735849492,
+      "mean_se": 0.09954305284569051,
+      "paired_diff_vs_enrich_unadjusted": 0.005,
+      "paired_diff_se": 0.0035346494696697596
+     },
+     "_events": {
+      "mean_events": 369.177,
+      "mean_events_enrich": 410.8255,
+      "event_fraction": 0.615295,
+      "event_fraction_enrich": 0.6847091666666666
+     }
+    }
+   }
+  },
+  "clinical_dgp": {
+   "dgp_score": "score_clinical",
+   "gamma_scale": 1.0,
+   "hr": 0.75,
+   "reps": 2000,
+   "by_n": {
+    "400": {
+     "unadjusted": {
+      "rejection_rate": 0.6055,
+      "rejection_mc_se": 0.010928626400421967,
+      "mean_log_hr": -0.28608853969246945,
+      "mean_hr": 0.7511961023304974,
+      "empirical_sd_log_hr": 0.13017096315290877,
+      "mean_se": 0.12781185966351494
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.616,
+      "rejection_mc_se": 0.010875293099498515,
+      "mean_log_hr": -0.2902026191021921,
+      "mean_hr": 0.7481119704450556,
+      "empirical_sd_log_hr": 0.12964869784120717,
+      "mean_se": 0.12803705593736073,
+      "paired_diff_vs_unadjusted": 0.0105,
+      "paired_diff_se": 0.004765105257395374
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.614,
+      "rejection_mc_se": 0.01088586239119345,
+      "mean_log_hr": -0.2868926691149843,
+      "mean_hr": 0.7505922862482105,
+      "empirical_sd_log_hr": 0.13057229342672902,
+      "mean_se": 0.12804051470131655,
+      "paired_diff_vs_unadjusted": 0.0085,
+      "paired_diff_se": 0.00349570951202989
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.6065,
+      "rejection_mc_se": 0.010923775675104282,
+      "mean_log_hr": -0.28311521953116175,
+      "mean_hr": 0.7534329726645381,
+      "empirical_sd_log_hr": 0.1274596251646219,
+      "mean_se": 0.1263364964035692
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.606,
+      "rejection_mc_se": 0.0109262070271435,
+      "mean_log_hr": -0.28402720733905085,
+      "mean_hr": 0.7527461642074788,
+      "empirical_sd_log_hr": 0.12793300741082145,
+      "mean_se": 0.1265676054016309,
+      "paired_diff_vs_enrich_unadjusted": -0.0005,
+      "paired_diff_se": 0.0026932325838804638
+     },
+     "_events": {
+      "mean_events": 247.824,
+      "mean_events_enrich": 253.5295,
+      "event_fraction": 0.61956,
+      "event_fraction_enrich": 0.63382375
+     }
+    },
+    "800": {
+     "unadjusted": {
+      "rejection_rate": 0.8745,
+      "rejection_mc_se": 0.007407757757918383,
+      "mean_log_hr": -0.28583521959613073,
+      "mean_hr": 0.7513864195040736,
+      "empirical_sd_log_hr": 0.09280115787191903,
+      "mean_se": 0.09034498327948601
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.889,
+      "rejection_mc_se": 0.007024208140424086,
+      "mean_log_hr": -0.28948780465969903,
+      "mean_hr": 0.7486469228592092,
+      "empirical_sd_log_hr": 0.09223163391099985,
+      "mean_se": 0.09043125983285864,
+      "paired_diff_vs_unadjusted": 0.0145,
+      "paired_diff_se": 0.0034858213487265264
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.879,
+      "rejection_mc_se": 0.007292427579345577,
+      "mean_log_hr": -0.28653575797837133,
+      "mean_hr": 0.7508602288072256,
+      "empirical_sd_log_hr": 0.09283729540807059,
+      "mean_se": 0.09042878857038383,
+      "paired_diff_vs_unadjusted": 0.0045,
+      "paired_diff_se": 0.002177669883857866
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.8945,
+      "rejection_mc_se": 0.006869124762296869,
+      "mean_log_hr": -0.28484176704270003,
+      "mean_hr": 0.7521332571736138,
+      "empirical_sd_log_hr": 0.0895306140363278,
+      "mean_se": 0.08929684844784347
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.891,
+      "rejection_mc_se": 0.006968464680257768,
+      "mean_log_hr": -0.28503209584814543,
+      "mean_hr": 0.7519901181714099,
+      "empirical_sd_log_hr": 0.08968743889322921,
+      "mean_se": 0.08937535280243705,
+      "paired_diff_vs_enrich_unadjusted": -0.0035,
+      "paired_diff_se": 0.0018015265051823238
+     },
+     "_events": {
+      "mean_events": 495.1255,
+      "mean_events_enrich": 506.6815,
+      "event_fraction": 0.618906875,
+      "event_fraction_enrich": 0.633351875
+     }
+    }
+   }
+  },
+  "strong_score": {
+   "dgp_score": "score_combined",
+   "gamma_scale": 1.5,
+   "hr": 0.75,
+   "reps": 2000,
+   "by_n": {
+    "300": {
+     "unadjusted": {
+      "rejection_rate": 0.458,
+      "rejection_mc_se": 0.011140825822173149,
+      "mean_log_hr": -0.27344631701925526,
+      "mean_hr": 0.7607531747577229,
+      "empirical_sd_log_hr": 0.14464573662639355,
+      "mean_se": 0.146874385743822
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.465,
+      "rejection_mc_se": 0.011152914417317117,
+      "mean_log_hr": -0.2758311163915705,
+      "mean_hr": 0.7589410926490278,
+      "empirical_sd_log_hr": 0.14601442310517446,
+      "mean_se": 0.14723261466824739,
+      "paired_diff_vs_unadjusted": 0.007,
+      "paired_diff_se": 0.004181416281723278
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.5145,
+      "rejection_mc_se": 0.011175637565705145,
+      "mean_log_hr": -0.29333489800027474,
+      "mean_hr": 0.7457723412051512,
+      "empirical_sd_log_hr": 0.14495031216665782,
+      "mean_se": 0.1474523451005457,
+      "paired_diff_vs_unadjusted": 0.0565,
+      "paired_diff_se": 0.007660497151510739
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.53,
+      "rejection_mc_se": 0.011160197130875422,
+      "mean_log_hr": -0.277001670851177,
+      "mean_hr": 0.7580532305153178,
+      "empirical_sd_log_hr": 0.1389157031194929,
+      "mean_se": 0.13638049664030297
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.5645,
+      "rejection_mc_se": 0.011086923603957953,
+      "mean_log_hr": -0.29271328636855376,
+      "mean_hr": 0.7462360660805163,
+      "empirical_sd_log_hr": 0.14114432989092326,
+      "mean_se": 0.1369431796884913,
+      "paired_diff_vs_enrich_unadjusted": 0.0345,
+      "paired_diff_se": 0.007154052364402731
+     },
+     "_events": {
+      "mean_events": 187.659,
+      "mean_events_enrich": 217.384,
+      "event_fraction": 0.6255299999999999,
+      "event_fraction_enrich": 0.7246133333333333
+     }
+    },
+    "400": {
+     "unadjusted": {
+      "rejection_rate": 0.5795,
+      "rejection_mc_se": 0.011038110119037587,
+      "mean_log_hr": -0.2705199155535266,
+      "mean_hr": 0.7629827046220143,
+      "empirical_sd_log_hr": 0.12812123326768565,
+      "mean_se": 0.12725402978788877
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.586,
+      "rejection_mc_se": 0.01101371871803525,
+      "mean_log_hr": -0.27260302522735785,
+      "mean_hr": 0.7613949822431134,
+      "empirical_sd_log_hr": 0.12930488332500012,
+      "mean_se": 0.12747432161305386,
+      "paired_diff_vs_unadjusted": 0.0065,
+      "paired_diff_se": 0.003966956436827336
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.631,
+      "rejection_mc_se": 0.010789786837560785,
+      "mean_log_hr": -0.2902613064902782,
+      "mean_hr": 0.7480680669958162,
+      "empirical_sd_log_hr": 0.1304733407096169,
+      "mean_se": 0.12765801866639168,
+      "paired_diff_vs_unadjusted": 0.0515,
+      "paired_diff_se": 0.007137881315547172
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.6575,
+      "rejection_mc_se": 0.01061116746640067,
+      "mean_log_hr": -0.27704467406958083,
+      "mean_hr": 0.7580206324875993,
+      "empirical_sd_log_hr": 0.11842849121220031,
+      "mean_se": 0.11804608496285511
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.696,
+      "rejection_mc_se": 0.010285523807760108,
+      "mean_log_hr": -0.29175194292402207,
+      "mean_hr": 0.7469538001699205,
+      "empirical_sd_log_hr": 0.11922344328459648,
+      "mean_se": 0.11845362055646066,
+      "paired_diff_vs_enrich_unadjusted": 0.0385,
+      "paired_diff_se": 0.006784680607476872
+     },
+     "_events": {
+      "mean_events": 249.719,
+      "mean_events_enrich": 289.8305,
+      "event_fraction": 0.6242975,
+      "event_fraction_enrich": 0.7245762499999999
+     }
+    },
+    "600": {
+     "unadjusted": {
+      "rejection_rate": 0.7295,
+      "rejection_mc_se": 0.009933019430163217,
+      "mean_log_hr": -0.2689628974350027,
+      "mean_hr": 0.7641716078489753,
+      "empirical_sd_log_hr": 0.1061400832023754,
+      "mean_se": 0.10383538337869495
+     },
+     "clinical_adjusted": {
+      "rejection_rate": 0.7345,
+      "rejection_mc_se": 0.009874455681200862,
+      "mean_log_hr": -0.27028889062265693,
+      "mean_hr": 0.7631589930113268,
+      "empirical_sd_log_hr": 0.10649983538761841,
+      "mean_se": 0.10394973741509014,
+      "paired_diff_vs_unadjusted": 0.005,
+      "paired_diff_se": 0.0037409219784197995
+     },
+     "combined_adjusted": {
+      "rejection_rate": 0.7795,
+      "rejection_mc_se": 0.009270376205958419,
+      "mean_log_hr": -0.2881207516103961,
+      "mean_hr": 0.749671062785264,
+      "empirical_sd_log_hr": 0.10659926798699756,
+      "mean_se": 0.1040765708378154,
+      "paired_diff_vs_unadjusted": 0.05,
+      "paired_diff_se": 0.006983866206736551
+     },
+     "enrich_unadjusted": {
+      "rejection_rate": 0.807,
+      "rejection_mc_se": 0.008824709626950906,
+      "mean_log_hr": -0.27425674146299633,
+      "mean_hr": 0.7601368915484646,
+      "empirical_sd_log_hr": 0.09679578612774367,
+      "mean_se": 0.09633957370603603
+     },
+     "enrich_adjusted": {
+      "rejection_rate": 0.842,
+      "rejection_mc_se": 0.008155856791288087,
+      "mean_log_hr": -0.28824333731872886,
+      "mean_hr": 0.7495791694595352,
+      "empirical_sd_log_hr": 0.09719879023942282,
+      "mean_se": 0.0965783714247558,
+      "paired_diff_vs_enrich_unadjusted": 0.035,
+      "paired_diff_se": 0.005950227105018819
+     },
+     "_events": {
+      "mean_events": 374.628,
+      "mean_events_enrich": 434.73,
+      "event_fraction": 0.6243799999999999,
+      "event_fraction_enrich": 0.72455
+     }
+    }
+   }
+  }
+ },
+ "required_n_80pct_main": {
+  "unadjusted": 613.9395212310644,
+  "clinical_adjusted": 610.1908328972701,
+  "combined_adjusted": 568.792743426993,
+  "enrich_unadjusted": 535.8010333923673,
+  "enrich_adjusted": 512.328228029863
+ },
+ "effective_sample_size_saving_vs_unadjusted": {
+  "unadjusted": 0.0,
+  "clinical_adjusted": 0.006105957026968256,
+  "combined_adjusted": 0.07353619736605921,
+  "enrich_unadjusted": 0.12727391727773885,
+  "enrich_adjusted": 0.16550700791741124
+ }
+}

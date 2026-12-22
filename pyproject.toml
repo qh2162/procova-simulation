@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procova-simulation"
+version = "1.0.0"
+description = "PROCOVA-style prognostic covariate adjustment: plasmode trial simulation for survival and continuous endpoints"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Qiao Huang" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<2",
+    "pandas>=2.1,<3",
+    "scipy>=1.11,<2",
+    "matplotlib>=3.6,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/qh2162/procova-simulation"
+
+[tool.setuptools]
+packages = ["procova_sim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]

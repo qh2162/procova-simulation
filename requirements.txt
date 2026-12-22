@@ -1,4 +1,8 @@
-numpy
-pandas
-scipy
-matplotlib
+# Pinned environment for reproducing the committed results
+# (Python 3.11/3.12). See README "Reproducibility".
+# Note: matplotlib is plotting-only and does not affect any number;
+# 3.8.4 is pinned because the 3.6.x line has no Python 3.12 wheels.
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.11.4
+matplotlib==3.8.4

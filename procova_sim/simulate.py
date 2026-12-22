@@ -31,6 +31,8 @@ Scores enter analyses standardized by cohort mean/sd (locked constants).
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
+from numpy.typing import NDArray
 
 from .cox import fit_cox, wald_p
 
@@ -42,7 +44,13 @@ METHODS = ["unadjusted", "clinical_adjusted", "combined_adjusted",
 class OutcomeModel:
     """Piecewise-exponential PH model calibrated to the cohort."""
 
-    def __init__(self, scores_df, dgp_score="score_combined"):
+    def __init__(self, scores_df: pd.DataFrame,
+                 dgp_score: str = "score_combined") -> None:
+        """Calibrate gamma and interval baseline hazards to the cohort.
+
+        ``scores_df`` needs ``time``, ``event`` and the ``dgp_score``
+        column of cross-fitted scores.
+        """
         self.dgp_score = dgp_score
         s = scores_df[dgp_score].to_numpy(dtype=float)
         self.mu, self.sd = s.mean(), s.std()
@@ -62,7 +70,7 @@ class OutcomeModel:
         suffix = np.cumsum(risk_w[::-1])[::-1]
         incr = np.where(e_sorted == 1, 1.0 / suffix, 0.0)
         self.hazards = []
-        for a, b in zip(INTERVALS[:-1], INTERVALS[1:]):
+        for a, b in zip(INTERVALS[:-1], INTERVALS[1:], strict=True):
             width = (b - a) if np.isfinite(b) else 1825.0
             # exposure-based rate: increments in interval / width is the
             # average baseline hazard over the interval
@@ -75,7 +83,9 @@ class OutcomeModel:
             [[0.0], np.cumsum(self.hazards * widths)])[:-1]
         self.widths = widths
 
-    def draw_event_times(self, z, treat, hr, rng):
+    def draw_event_times(self, z: NDArray[np.float64],
+                         treat: NDArray[np.float64], hr: float,
+                         rng: np.random.Generator) -> NDArray[np.float64]:
         """Inverse-CDF draw under PH with piecewise-constant baseline."""
         lin = np.exp(self.gamma * z + np.log(hr) * treat)
         target = -np.log(rng.random(len(z))) / lin  # required H0(T)
@@ -87,7 +97,10 @@ class OutcomeModel:
         return t
 
 
-def _analyze(treat, z_clin, z_comb, times, events):
+def _analyze(treat: NDArray[np.float64], z_clin: NDArray[np.float64],
+             z_comb: NDArray[np.float64], times: NDArray[np.float64],
+             events: NDArray[np.int64]) -> dict[str, tuple[float, float, float]]:
+    """Fit the three Cox analysis models; return (beta, se, p) each."""
     out = {}
     designs = {
         "unadjusted": treat[:, None],
@@ -101,9 +114,26 @@ def _analyze(treat, z_clin, z_comb, times, events):
     return out
 
 
-def run_scenario(scores_df, model, n_patients, hr, n_reps, seed,
-                 followup_days=1095.0, loss_rate_per_year=0.02,
-                 enrich_fraction=0.5):
+def run_scenario(scores_df: pd.DataFrame, model: OutcomeModel,
+                 n_patients: int, hr: float, n_reps: int, seed: int,
+                 followup_days: float = 1095.0,
+                 loss_rate_per_year: float = 0.02,
+                 enrich_fraction: float = 0.5) -> dict:
+    """Run one simulation scenario and summarize rejection rates.
+
+    Each replicate bootstrap-resamples ``n_patients`` from the cohort,
+    randomizes 1:1, draws event times at true hazard ratio ``hr`` from
+    ``model``, and applies administrative censoring at
+    ``followup_days`` plus exponential loss to follow-up. The same
+    replicate stream also runs the enrichment arm (resampling only the
+    top ``enrich_fraction`` of the combined score). ``seed`` fully
+    determines the result.
+
+    Returns a dict keyed by method (see ``METHODS``) with rejection
+    rate, Monte Carlo SE, mean log-HR/HR/SE, and paired
+    rejection-rate differences vs the matching unadjusted analysis,
+    plus an ``_events`` entry with mean event counts.
+    """
     rng = np.random.default_rng(seed)
     s_clin = scores_df["score_clinical"].to_numpy(dtype=float)
     s_comb = scores_df["score_combined"].to_numpy(dtype=float)

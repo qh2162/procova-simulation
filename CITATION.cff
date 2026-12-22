@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this simulation, please cite it as below."
+title: "PROCOVA-Style Prognostic Covariate Adjustment: Trial Simulation"
+type: software
+authors:
+  - family-names: Huang
+    given-names: Qiao
+    alias: qh2162
+version: 1.0.0
+date-released: "2026-12-21"
+url: "https://github.com/qh2162/procova-simulation"
+license: MIT

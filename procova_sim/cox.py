@@ -10,16 +10,21 @@ Two fitters:
 from __future__ import annotations
 
 import numpy as np
-from scipy.optimize import minimize
+from numpy.typing import ArrayLike, NDArray
 from scipy import stats
+from scipy.optimize import minimize
 
 
-def _sorted(X, times, events):
+def _sorted(X: NDArray[np.float64], times: NDArray[np.float64],
+            events: NDArray[np.int64]) -> tuple[NDArray[np.float64],
+                                                NDArray[np.float64],
+                                                NDArray[np.int64]]:
+    """Sort subjects by descending time (risk sets become prefixes)."""
     order = np.argsort(-times, kind="stable")
     return X[order], times[order], events[order]
 
 
-def _block_ends(times_desc):
+def _block_ends(times_desc: NDArray[np.float64]) -> NDArray[np.int64]:
     """End index of each tied-time block in descending-sorted times."""
     n = len(times_desc)
     ends = np.empty(n, dtype=int)
@@ -33,7 +38,12 @@ def _block_ends(times_desc):
     return ends
 
 
-def _loglik_grad_hess(beta, X, times, events, ends):
+def _loglik_grad_hess(beta: NDArray[np.float64], X: NDArray[np.float64],
+                      times: NDArray[np.float64],
+                      events: NDArray[np.int64],
+                      ends: NDArray[np.int64]) -> tuple[float,
+                                                         NDArray[np.float64],
+                                                         NDArray[np.float64]]:
     """Breslow partial log-likelihood, gradient, Hessian (X/times/events
     pre-sorted by descending time; ends = tied-block end indices)."""
     eta = X @ beta
@@ -64,8 +74,21 @@ def _loglik_grad_hess(beta, X, times, events, ends):
     return loglik, grad, hess
 
 
-def fit_cox(X, times, events, max_iter=50, tol=1e-9):
-    """Unpenalized Cox PH. Returns dict(beta, se, loglik, converged)."""
+def fit_cox(X: ArrayLike, times: ArrayLike, events: ArrayLike,
+            max_iter: int = 50, tol: float = 1e-9) -> dict:
+    """Fit an unpenalized Cox proportional-hazards model (Breslow ties).
+
+    Args:
+        X: Covariate matrix, shape (n, p); a 1-D array is one covariate.
+        times: Observed times (event or censoring), shape (n,).
+        events: Event indicators (1 = event, 0 = censored), shape (n,).
+        max_iter: Maximum Newton-Raphson iterations.
+        tol: Convergence tolerance on the largest coefficient step.
+
+    Returns:
+        Dict with ``beta`` and ``se`` arrays (shape (p,)), the maximized
+        partial ``loglik``, and a ``converged`` flag.
+    """
     X = np.asarray(X, dtype=float)
     if X.ndim == 1:
         X = X[:, None]
@@ -99,13 +122,19 @@ def fit_cox(X, times, events, max_iter=50, tol=1e-9):
     return {"beta": beta, "se": se, "loglik": ll, "converged": converged}
 
 
-def wald_p(beta, se):
+def wald_p(beta: float, se: float) -> float:
+    """Two-sided Wald p-value for a coefficient estimate and its SE."""
     z = beta / se
     return float(2 * stats.norm.sf(abs(z)))
 
 
-def fit_ridge_cox(X, times, events, lam):
-    """Ridge-penalized Cox: minimize -loglik + lam/2 * ||beta||^2."""
+def fit_ridge_cox(X: ArrayLike, times: ArrayLike, events: ArrayLike,
+                  lam: float) -> NDArray[np.float64]:
+    """Fit a ridge-penalized Cox model.
+
+    Minimizes ``-loglik + lam / 2 * ||beta||^2`` by L-BFGS-B with an
+    analytic gradient. Returns the coefficient array, shape (p,).
+    """
     X = np.asarray(X, dtype=float)
     times = np.asarray(times, dtype=float)
     events = np.asarray(events, dtype=int)
@@ -130,7 +159,13 @@ def fit_ridge_cox(X, times, events, lam):
     return res.x
 
 
-def harrell_c_index(times, events, risk):
+def harrell_c_index(times: ArrayLike, events: ArrayLike,
+                    risk: ArrayLike) -> float:
+    """Harrell's concordance index of a risk score (higher = riskier).
+
+    A pair is comparable when the earlier time is an event; tied risk
+    scores count one half. Returns NaN when no pair is comparable.
+    """
     times = np.asarray(times, dtype=float)
     events = np.asarray(events, dtype=int)
     risk = np.asarray(risk, dtype=float)

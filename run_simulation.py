@@ -17,7 +17,7 @@ Scenarios (fixed before running; see README for rationale):
 Usage: python3 run_simulation.py [--data PATH]
 Default data path is the piece-#1 cohort table in the sibling directory;
 external users should point --data at their own features+clinical CSV
-with the same columns (see data/README.md in oncology-agent-repo).
+with the same columns (see https://github.com/qh2162/oncology-agent).
 """
 from __future__ import annotations
 
@@ -38,7 +38,8 @@ DEFAULT_DATA = (ROOT.parent / "nsclc-radiomics" / "output"
                 / "features_merged_clinical.csv")
 
 
-def required_n(sizes, powers, target=0.80):
+def required_n(sizes: list[int], powers: list[float],
+               target: float = 0.80) -> float | None:
     """Interpolate N for target power on probit(power) vs log(N)."""
     sizes = np.asarray(sizes, dtype=float)
     p = np.clip(np.asarray(powers, dtype=float), 1e-4, 1 - 1e-4)
@@ -49,7 +50,8 @@ def required_n(sizes, powers, target=0.80):
     return float(np.exp((stats.norm.ppf(target) - coef[1]) / coef[0]))
 
 
-def main():
+def main() -> None:
+    """Run all prespecified scenarios; write results/ JSON and CSV."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(DEFAULT_DATA))
     args = ap.parse_args()

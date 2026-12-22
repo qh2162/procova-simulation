@@ -1,6 +1,29 @@
 # PROCOVA-Style Prognostic Covariate Adjustment: Trial Simulation
 
-Author: Qiao Huang (qh2162)
+[![CI](https://github.com/qh2162/procova-simulation/actions/workflows/ci.yml/badge.svg)](https://github.com/qh2162/procova-simulation/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+
+Author: Qiao Huang ([qh2162](https://github.com/qh2162))
+
+## Contents
+
+- [Headline result](#headline-result)
+- [Where this fits](#where-this-fits)
+- [Background: covariate adjustment and PROCOVA](#background-covariate-adjustment-and-procova)
+- [Methods (prespecified)](#methods-prespecified)
+- [Results](#results)
+- [Why the saving is smaller than (1 − ρ²)](#why-the-saving-is-smaller-than-1--ρ²)
+- [Continuous-endpoint companion simulation (ANCOVA)](#continuous-endpoint-companion-simulation-ancova)
+- [Assumptions and limitations](#assumptions-and-limitations)
+- [Installation and quickstart](#installation-and-quickstart)
+- [Reproducibility](#reproducibility)
+- [Data availability, ethics, and intended use](#data-availability-ethics-and-intended-use)
+- [Repository layout](#repository-layout)
+- [Citation](#citation)
+- [License](#license)
+
+## Headline result
 
 How much sample size does an imaging-enhanced prognostic score actually
 save in a randomized survival trial? This repository answers with a
@@ -32,14 +55,16 @@ design recommendation for any specific study.**
 
 This repository completes a chain:
 
-1. **Model + agent** (`oncology-agent-repo`): radiomics + clinical Cox
-   prognostic models (C-index 0.554 clinical, 0.608 clinical+imaging),
-   driven by a Gemini function-calling agent; external validation showed
-   the imaging gain does not transport to an early-stage surgical cohort.
-2. **VLM evaluation** (`medical-vlm-repo`): a vision-language model
-   perceives tumor size/risk poorly in absolute terms but reports
-   structured numbers faithfully — *the trained model calculates, the
-   VLM communicates*.
+1. **Model + agent** — [oncology-agent](https://github.com/qh2162/oncology-agent):
+   radiomics + clinical Cox prognostic models (C-index 0.554 clinical,
+   0.608 clinical+imaging) driven by an LLM function-calling agent;
+   external validation showed the imaging gain does not transport to an
+   early-stage surgical cohort.
+2. **VLM evaluation** — [medical-vlm-eval](https://github.com/qh2162/medical-vlm-eval):
+   a vision-language model perceives tumor size/risk poorly in absolute
+   terms but reports structured numbers faithfully — *the trained model
+   calculates, the VLM communicates*. The companion fine-tuning study is
+   [medical-vlm-finetune](https://github.com/qh2162/medical-vlm-finetune).
 3. **This piece — trial design**: given that locked prognostic model,
    what is it worth inside a randomized trial, in power and patients?
 
@@ -127,7 +152,11 @@ differences between methods on identical replicates have smaller SEs
 | 800 | 0.883 | 0.883 | 0.899 | 0.914 | 0.923 |
 | 1000 | 0.936 | 0.939 | 0.952 | 0.957 | 0.964 |
 
-![Power curves](figures/power_curves.png)
+![Line chart of power versus enrolled patients (N = 200–1000) for five analysis methods at true HR 0.75; enrichment plus adjustment is highest and unadjusted lowest at every N, with 95% Monte Carlo error bars.](figures/power_curves.png)
+
+*Figure 1. Power by analysis method, main scenario (true HR 0.75,
+5,000 replicates per point; error bars are ±1.96 Monte Carlo SEs).
+Dashed line: 80% power. Data: `results/simulation_results.json`.*
 
 Paired power gain of combined-score adjustment over unadjusted:
 +0.037 at N=400, +0.024 at N=600, +0.015 at N=800 (paired SEs ≈ 0.003).
@@ -145,7 +174,11 @@ comes from the imaging component.
 | Enrichment (top-50% risk) | 536 | 12.7% (screen ~1,072) |
 | Enrichment + adjusted | 512 | 16.6% (screen ~1,024) |
 
-![Required N](figures/required_n.png)
+![Horizontal bar chart of enrolled patients required for 80% power: unadjusted 614, clinical-adjusted 610, clinical+imaging adjusted 569, enrichment 536, enrichment plus adjusted 512.](figures/required_n.png)
+
+*Figure 2. Required enrolled N for 80% power at HR 0.75, interpolated
+on probit(power) vs log(N). Enrichment arms additionally screen twice
+as many patients as they enroll.*
 
 At oncology per-patient costs, 45 fewer enrolled patients (614 → 569)
 is still real money and time; it is just not a third of the trial.
@@ -256,7 +289,13 @@ closed-form normal approximation in parentheses):
 | Combined, ρ = 0.4 (hypothetical) | 507 | 424 (422) | **16.3%** | 16% |
 | Combined, ρ = 0.5 (hypothetical) | 499 | 376 (377) | **24.6%** | 25% |
 
-![Continuous-endpoint power and savings](figures/continuous_power_curves.png)
+![Two-panel chart. Left: ANCOVA power versus total N for rho = 0.2, 0.3, 0.4, 0.5 against the unadjusted curve. Right: simulated required-N savings of about 5, 10, 16, and 25 percent beside the rho-squared theory bars, with a dashed line at the 7.4 percent survival-endpoint saving.](figures/continuous_power_curves.png)
+
+*Figure 3. Continuous-endpoint companion simulation. Left: power by N
+(δ = 0.25 SD, 5,000 replicates per point). Right: effective
+sample-size saving at 80% power vs the (1 − ρ²) theory; dashed line is
+the survival-endpoint saving from Figure 2. Data:
+`results/continuous_results.json`.*
 
 The simulation reproduces the textbook arithmetic almost exactly, as it
 should: residual variance falls to 1 − ρ² (0.91 at ρ = 0.3, 0.75 at
@@ -349,29 +388,86 @@ delivers ρ = 0.4–0.5, which would need to be demonstrated, not assumed.
   interpolation adds further uncertainty of a few patients. Savings
   percentages should be read as ≈7%, ≈13%, ≈17%, not exact constants.
 
-## Quickstart
+## Installation and quickstart
+
+Requires Python 3.10+. The pinned environment that produced the
+committed results is in `requirements.txt` (Python 3.12;
+`pyproject.toml` carries compatible ranges for other versions).
 
 ```bash
+git clone https://github.com/qh2162/procova-simulation.git
+cd procova-simulation
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python3 run_simulation.py            # ~11 min; needs the cohort CSV
-python3 make_figures.py
+
+python3 reproduce.py                 # smoke check, ~1 min, writes nothing
+python3 -m pytest -q                 # unit + smoke tests (needs pytest)
 python3 run_continuous_simulation.py # ~15 s; reuses results/oof_scores.csv
-python3 tests/test_smoke.py
+python3 run_simulation.py --data PATH  # ~11 min; needs the cohort CSV
+python3 make_figures.py              # redraw Figures 1-2 from results JSON
 ```
 
-The cohort table defaults to the sibling piece-#1 output
+`run_simulation.py` defaults to a sibling checkout's cohort table
 (`../nsclc-radiomics/output/features_merged_clinical.csv`); pass
-`--data PATH` for another copy with the same columns. No DICOM and no
-credentials are included in this repository.
+`--data PATH` for another copy with the same columns (see
+[oncology-agent](https://github.com/qh2162/oncology-agent) for how the
+feature table is built). No DICOM and no credentials are included in
+this repository.
+
+## Reproducibility
+
+- **One command:** `python3 reproduce.py` runs the tests, a
+  low-replicate continuous-endpoint run into a temporary directory,
+  and an internal-consistency check of the committed headline numbers,
+  without touching `results/`. `python3 reproduce.py --full`
+  regenerates the committed continuous results and figure in place;
+  add `--data PATH` to also rerun the 11-minute survival simulation.
+- **Seeds (all fixed in code):** cross-fitting outer folds seed 42,
+  inner lambda-selection folds seeds 123 + fold
+  (`procova_sim/scores.py`); survival scenarios use seed bases
+  1000/2000/3000/4000/5000 (main/null/hr070/clinical_dgp/strong_score)
+  plus the size index (`run_simulation.py`); the continuous companion
+  starts at seed 20261221 and increments per scenario/size
+  (`run_continuous_simulation.py`). Every scenario result is a
+  deterministic function of its seed.
+- **Environment:** exact package versions are pinned in
+  `requirements.txt`; CI (`.github/workflows/ci.yml`) runs ruff, the
+  test suite, and the smoke reproduction on Python 3.11 and 3.12.
+- **Numbers:** every figure and table value in this README is taken
+  from `results/simulation_results.json` and
+  `results/continuous_results.json`; `reproduce.py` re-derives the
+  headline savings (614 → 569, ~7.4%; 507 → 458, ~9.7%) from those
+  files and fails if they drift.
+
+## Data availability, ethics, and intended use
+
+- **Source cohort:** the public TCIA NSCLC-Radiomics collection
+  (422 patients; Aerts et al., *Nature Communications* 2014;
+  TCIA collection doi:10.7937/K9/TCIA.2015.PF0M9REI, CC BY-NC 3.0). The
+  imaging and clinical source data are distributed by TCIA under its
+  own terms and are **not** redistributed here; only the derived
+  cross-fitted prognostic scores (`results/oof_scores.csv`, keyed by
+  the public TCIA patient IDs) and simulation outputs are committed.
+- **No new human-subjects data** were collected and no patient was
+  contacted; all trial data in this repository are simulated from the
+  plasmode model described above. The continuous endpoint is entirely
+  simulated — no such outcome was observed in the cohort.
+- **Intended use:** methods research and trial-design education. This
+  is not clinical advice and not a design recommendation for any
+  specific study; a real PROCOVA-style analysis needs a locked,
+  externally validated model, a prespecified estimand, and regulatory
+  alignment for the target population (see Assumptions and
+  limitations).
 
 ## Repository layout
 
 ```
-run_simulation.py        prespecified scenarios -> results/
-make_figures.py          power curves + required-N chart
-run_continuous_simulation.py  continuous-endpoint ANCOVA companion -> results/ + figure
+reproduce.py             one-command smoke check / full regeneration
+run_simulation.py        prespecified survival scenarios -> results/
+make_figures.py          Figures 1-2 from results/simulation_results.json
+run_continuous_simulation.py  continuous-endpoint ANCOVA companion -> results/ + Figure 3
 procova_sim/
-  cox.py                 Cox fitters (unpenalized Newton; ridge L-BFGS-B)
+  cox.py                 Cox fitters (unpenalized Newton; ridge L-BFGS-B), C-index
   scores.py              cross-fitted prognostic scores
   simulate.py            plasmode DGP + analysis methods
 results/
@@ -382,6 +478,30 @@ results/
   continuous_summary.csv   tidy summary table
 figures/                 power_curves.png, required_n.png,
                          continuous_power_curves.png
-tests/test_smoke.py      Cox recovery + simulation smoke tests
+tests/                   unit tests (test_core.py) + smoke tests (test_smoke.py)
+.github/workflows/ci.yml lint + tests + smoke reproduction
+pyproject.toml           package metadata, ruff and pytest config
+requirements.txt         pinned environment for the committed results
+CITATION.cff             citation metadata
+CONTRIBUTING.md          development and contribution guide
 STATUS.md                status and next steps
 ```
+
+## Citation
+
+```bibtex
+@software{huang2026procova,
+  author  = {Huang, Qiao},
+  title   = {{PROCOVA-Style Prognostic Covariate Adjustment:
+              Trial Simulation}},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/qh2162/procova-simulation},
+  license = {MIT}
+}
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE). The TCIA source data remain under
+TCIA's own terms (see Data availability above).

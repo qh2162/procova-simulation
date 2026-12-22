@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from numpy.typing import NDArray
 
 from .cox import fit_ridge_cox, harrell_c_index
 
@@ -23,7 +24,9 @@ IMAGE_PREFIXES = ("shape_", "fo_", "glcm_")
 LAMBDA_GRID = [0.1, 1.0, 10.0, 100.0, 1000.0]
 
 
-def _stratified_folds(events, n_splits, rng):
+def _stratified_folds(events: NDArray[np.int64], n_splits: int,
+                      rng: np.random.Generator) -> list[NDArray[np.int64]]:
+    """Event-stratified fold index arrays (shuffled within strata)."""
     folds = [[] for _ in range(n_splits)]
     for ev in (0, 1):
         idx = np.where(events == ev)[0]
@@ -33,7 +36,8 @@ def _stratified_folds(events, n_splits, rng):
     return [np.array(sorted(f)) for f in folds]
 
 
-def _prep_fit(X):
+def _prep_fit(X: NDArray[np.float64]) -> tuple[NDArray[np.float64], ...]:
+    """Fit median imputation, 1/99% clipping, standardization on X."""
     med = np.nanmedian(X, axis=0)
     Xf = np.where(np.isnan(X), med, X)
     lo, hi = np.nanpercentile(Xf, [1, 99], axis=0)
@@ -43,13 +47,16 @@ def _prep_fit(X):
     return med, lo, hi, mu, sd
 
 
-def _prep_apply(X, prep):
+def _prep_apply(X: NDArray[np.float64],
+                prep: tuple[NDArray[np.float64], ...]) -> NDArray[np.float64]:
+    """Apply preprocessing parameters fitted by :func:`_prep_fit`."""
     med, lo, hi, mu, sd = prep
     Xf = np.where(np.isnan(X), med, X)
     return (np.clip(Xf, lo, hi) - mu) / sd
 
 
-def _design(df, cols):
+def _design(df: pd.DataFrame, cols: list[str]) -> NDArray[np.float64]:
+    """Numeric design matrix; M stage and sex binarized."""
     X = df[cols].copy()
     if "Clinical.M.Stage" in cols:
         X["Clinical.M.Stage"] = (X["Clinical.M.Stage"] > 0).astype(float)
@@ -58,7 +65,13 @@ def _design(df, cols):
     return X.to_numpy(dtype=float)
 
 
-def _choose_lambda(X, times, events, rng):
+def _choose_lambda(X: NDArray[np.float64], times: NDArray[np.float64],
+                   events: NDArray[np.int64],
+                   rng: np.random.Generator) -> float:
+    """Pick the ridge lambda maximizing inner-CV pooled OOF C-index.
+
+    Ties break toward the larger (more regularized) lambda.
+    """
     folds = _stratified_folds(events, 5, rng)
     best_lam, best_c = None, -np.inf
     for lam in LAMBDA_GRID:
@@ -76,8 +89,24 @@ def _choose_lambda(X, times, events, rng):
     return best_lam
 
 
-def cross_fitted_scores(df, seed=42):
-    """Return DataFrame with PatientID, times, events, OOF scores."""
+def cross_fitted_scores(df: pd.DataFrame,
+                        seed: int = 42) -> tuple[pd.DataFrame, dict]:
+    """Compute cross-fitted clinical and clinical+imaging scores.
+
+    Args:
+        df: Cohort table with ``PatientID``, ``Survival.time``,
+            ``deadstatus.event``, the clinical columns in
+            ``CLINICAL_COLS``, and imaging features prefixed by
+            ``IMAGE_PREFIXES``.
+        seed: Seed for the outer event-stratified 5-fold split (inner
+            lambda-selection folds use seeds ``123 + fold``).
+
+    Returns:
+        ``(scores, info)`` where ``scores`` has one row per patient with
+        ``PatientID``, ``time``, ``event``, ``score_clinical`` and
+        ``score_combined`` out-of-fold scores, and ``info`` records the
+        feature count, chosen lambdas, and pooled OOF C-index per score.
+    """
     times = df["Survival.time"].to_numpy(dtype=float)
     events = df["deadstatus.event"].to_numpy(dtype=int)
     img_cols = [c for c in df.columns if c.startswith(IMAGE_PREFIXES)]

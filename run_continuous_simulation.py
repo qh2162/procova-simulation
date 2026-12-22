@@ -61,6 +61,8 @@ measurement on any real continuous endpoint. No missing data, no
 non-normality, no treatment-by-score interaction, no site effects.
 
 Usage: python3 run_continuous_simulation.py [--scores PATH] [--reps N]
+       [--out-dir DIR]  (default: repository root; use a scratch
+       directory for smoke runs so committed results are untouched)
 Outputs: results/continuous_results.json, results/continuous_summary.csv,
 figures/continuous_power_curves.png
 """
@@ -99,7 +101,8 @@ def implied_rho(gamma: float) -> dict:
             "implied_rho": float(np.sqrt(r2))}
 
 
-def _ols_treat(y, treat, z=None):
+def _ols_treat(y: np.ndarray, treat: np.ndarray,
+               z: np.ndarray | None = None) -> tuple:
     """Vectorized OLS treatment coef/SE/t over replicates (rows).
 
     y, treat: (reps, N); z: optional (reps, N) covariate. Frisch-Waugh:
@@ -170,7 +173,8 @@ def simulate(scores_z: dict, dgp: str, rho: float, n: int, delta: float,
     return out
 
 
-def required_n(sizes, powers, target=0.80):
+def required_n(sizes: list[int], powers: list[float],
+               target: float = 0.80) -> float | None:
     """Interpolate N for target power on probit(power) vs sqrt(N)."""
     sizes = np.asarray(sizes, dtype=float)
     p = np.clip(np.asarray(powers, dtype=float), 1e-4, 1 - 1e-4)
@@ -188,6 +192,7 @@ def analytic_required_n(rho: float, delta: float = DELTA) -> float:
 
 
 def load_scores(path: Path) -> tuple[dict, dict]:
+    """Load OOF scores and standardize by locked cohort mean/SD."""
     df = pd.read_csv(path)
     z, info = {}, {"n_patients": int(len(df))}
     for col in ("score_clinical", "score_combined"):
@@ -242,7 +247,7 @@ def make_figure(results: dict, path: Path) -> None:
     ax2.bar(x + 0.2, theory_saving, 0.4, label="Theory: rho^2  [= 1-(1-rho^2)]")
     ax2.axhline(7.4, color="k", ls="--", lw=1,
                 label="Survival endpoint saving (~7.4%)")
-    for xi, v in zip(x - 0.2, sim_saving):
+    for xi, v in zip(x - 0.2, sim_saving, strict=True):
         ax2.text(xi, v + 0.5, f"{v:.1f}%", ha="center", fontsize=8)
     ax2.set_xticks(x, labels, fontsize=8)
     ax2.set_ylabel("Required-N saving vs unadjusted (%)")
@@ -256,11 +261,15 @@ def make_figure(results: dict, path: Path) -> None:
     plt.close(fig)
 
 
-def main():
+def main() -> None:
+    """Run all scenarios; write results JSON/CSV and the figure."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--scores", default=str(ROOT / "results" / "oof_scores.csv"))
     ap.add_argument("--reps", type=int, default=5000)
+    ap.add_argument("--out-dir", default=str(ROOT),
+                    help="write results/ and figures/ under this directory")
     args = ap.parse_args()
+    out_root = Path(args.out_dir)
     t0 = time.time()
 
     scores_z, score_info = load_scores(Path(args.scores))
@@ -334,12 +343,12 @@ def main():
                 f"{m} {out[m]['rejection_rate']:.3f}" for m in METHODS))
 
     results["runtime_seconds"] = round(time.time() - t0, 1)
-    (ROOT / "results").mkdir(exist_ok=True)
-    with open(ROOT / "results" / "continuous_results.json", "w") as f:
+    (out_root / "results").mkdir(parents=True, exist_ok=True)
+    with open(out_root / "results" / "continuous_results.json", "w") as f:
         json.dump(results, f, indent=2)
     pd.DataFrame(rows).to_csv(
-        ROOT / "results" / "continuous_summary.csv", index=False)
-    make_figure(results, ROOT / "figures" / "continuous_power_curves.png")
+        out_root / "results" / "continuous_summary.csv", index=False)
+    make_figure(results, out_root / "figures" / "continuous_power_curves.png")
     print(f"done in {results['runtime_seconds']}s")
 
 

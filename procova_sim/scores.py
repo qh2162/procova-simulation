@@ -99,7 +99,8 @@ def cross_fitted_scores(df: pd.DataFrame,
             ``CLINICAL_COLS``, and imaging features prefixed by
             ``IMAGE_PREFIXES``.
         seed: Seed for the outer event-stratified 5-fold split (inner
-            lambda-selection folds use seeds ``123 + fold``).
+            lambda-selection folds use the fixed seed 123 for every
+            outer fold, matching the oncology-agent protocol).
 
     Returns:
         ``(scores, info)`` where ``scores`` has one row per patient with
@@ -127,7 +128,7 @@ def cross_fitted_scores(df: pd.DataFrame,
             te = outer[k]
             tr = np.setdiff1d(np.arange(len(df)), te)
             lam = _choose_lambda(X[tr], times[tr], events[tr],
-                                 np.random.default_rng(123 + k))
+                                 np.random.default_rng(123))
             chosen.append(lam)
             prep = _prep_fit(X[tr])
             beta = fit_ridge_cox(_prep_apply(X[tr], prep), times[tr],

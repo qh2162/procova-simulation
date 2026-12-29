@@ -38,14 +38,14 @@ def check_committed_results() -> None:
     saving = 1 - req["combined_adjusted"] / req["unadjusted"]
     stored = surv["effective_sample_size_saving_vs_unadjusted"]
     assert abs(saving - stored["combined_adjusted"]) < 1e-9
-    assert round(req["unadjusted"]) == 614 and round(req["combined_adjusted"]) == 569
+    assert round(req["unadjusted"]) == 626 and round(req["combined_adjusted"]) == 568
     cont = json.loads((ROOT / "results" / "continuous_results.json").read_text())
     anchored = cont["scenarios"]["combined_rho030"]
-    assert round(anchored["required_n_80pct"]["unadjusted"]) == 507
+    assert round(anchored["required_n_80pct"]["unadjusted"]) == 506
     assert round(anchored["required_n_80pct"]["combined_adjusted"]) == 458
     print(f"committed results consistent: survival saving "
-          f"{100 * saving:.1f}% (614 -> 569), continuous anchored "
-          f"{100 * anchored['saving_fraction']:.1f}% (507 -> 458)")
+          f"{100 * saving:.1f}% (626 -> 568), continuous anchored "
+          f"{100 * anchored['saving_fraction']:.1f}% (506 -> 458)")
 
 
 def main() -> None:

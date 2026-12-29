@@ -4,7 +4,7 @@
 Question: if the same locked prognostic score were used as an ANCOVA
 covariate for a *continuous* endpoint (e.g. log tumor-volume change, or a
 PRO-like score), how much sample size would adjustment save, and how does
-that compare with the ~7% found for the Cox/survival endpoint?
+that compare with the ~9% found for the Cox/survival endpoint?
 
 Design (fixed before running):
   - Scores: the saved cross-fitted out-of-fold scores for the 422 NSCLC
@@ -17,17 +17,17 @@ Design (fixed before running):
     a reduction, as for log tumor-volume change). delta = 0.25 puts
     unadjusted 80% power near N = 500, inside the N grid.
   - Anchoring rho to evidence. The score's survival prognostic strength
-    is gamma = 0.280/SD (combined) and 0.166/SD (clinical), the
+    is gamma = 0.313/SD (combined) and 0.166/SD (clinical), the
     calibration slopes from the survival simulation. Under the
     Royston-Sauerbrei explained-variation measure for Cox models,
     D = gamma * sqrt(8/pi) and R^2_D = D^2 / (D^2 + pi^2/6), giving
-    R^2_D = 0.108 (combined) and 0.041 (clinical), i.e. implied
-    correlations rho = sqrt(R^2_D) = 0.33 and 0.20. Cross-checks agree:
-    the binormal separation implied by the OOF C-indices (0.592/0.549)
-    is 0.33/0.17, and corr(z_combined, log survival time) = -0.26
+    R^2_D = 0.132 (combined) and 0.041 (clinical), i.e. implied
+    correlations rho = sqrt(R^2_D) = 0.36 and 0.20. Cross-checks agree:
+    the binormal separation implied by the OOF C-indices (0.606/0.550)
+    is 0.38/0.18, and corr(z_combined, log survival time) = -0.30
     despite censoring attenuation. So:
-      rho = 0.3  combined score -- empirically anchored (slightly
-                 conservative rounding of 0.33);
+      rho = 0.3  combined score -- empirically anchored (conservative
+                 rounding down from 0.36);
       rho = 0.4, 0.5  combined score -- hypothetical: a stronger future
                  model, or an endpoint intrinsically more predictable
                  from baseline (e.g. a PRO with a strong baseline
@@ -81,8 +81,8 @@ ROOT = Path(__file__).resolve().parent
 DELTA = 0.25          # standardized treatment effect (SD units, benefit)
 ALPHA = 0.05
 SIZES = [100, 200, 300, 400, 500, 600]
-# Calibration slopes (per SD) from the survival simulation (README/STATUS).
-GAMMA = {"combined": 0.280, "clinical": 0.166}
+# Calibration slopes (per SD) from the survival simulation (see README).
+GAMMA = {"combined": 0.313, "clinical": 0.166}
 SCENARIOS = [
     # name, DGP score column, rho, label
     ("combined_rho030", "score_combined", 0.3, "empirically anchored"),
@@ -245,8 +245,8 @@ def make_figure(results: dict, path: Path) -> None:
     x = np.arange(len(labels))
     ax2.bar(x - 0.2, sim_saving, 0.4, label="Simulated saving")
     ax2.bar(x + 0.2, theory_saving, 0.4, label="Theory: rho^2  [= 1-(1-rho^2)]")
-    ax2.axhline(7.4, color="k", ls="--", lw=1,
-                label="Survival endpoint saving (~7.4%)")
+    ax2.axhline(9.3, color="k", ls="--", lw=1,
+                label="Survival endpoint saving (~9.3%)")
     for xi, v in zip(x - 0.2, sim_saving, strict=True):
         ax2.text(xi, v + 0.5, f"{v:.1f}%", ha="center", fontsize=8)
     ax2.set_xticks(x, labels, fontsize=8)

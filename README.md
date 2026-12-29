@@ -32,13 +32,13 @@ prespecified plasmode simulation built on the TCIA NSCLC-Radiomics cohort
 (422 patients), using the prognostic models from [oncology-agent](https://github.com/qh2162/oncology-agent).
 
 **Headline result.** Adjusting the Cox analysis for a locked
-clinical+imaging prognostic score (cross-fitted C-index 0.592 pooled
+clinical+imaging prognostic score (cross-fitted C-index 0.606 pooled
 out-of-fold; fold-mean 0.608 in oncology-agent) raises power by about
-+1.5 to +3.7 percentage points across N = 200–1000 at true HR 0.75,
-equivalent to an **effective sample-size saving of ~7%** (614 → 569
++1.7 to +4.9 percentage points across N = 200–1000 at true HR 0.75,
+equivalent to an **effective sample-size saving of ~9%** (626 → 568
 patients for 80% power). Clinical-score adjustment alone saves ~1%.
-Enrichment (enrolling only the top-50% risk half) saves ~13% of enrolled
-patients, and enrichment plus adjustment ~17% — at the cost of screening
+Enrichment (enrolling only the top-50% risk half) saves ~16% of enrolled
+patients, and enrichment plus adjustment ~20% — at the cost of screening
 twice as many patients and narrowing the enrolled population. Type I
 error stays at the nominal 5% for every method.
 
@@ -71,7 +71,7 @@ This repository completes a chain:
 
 Concretely, the imaging-enhanced risk score from oncology-agent
 (clinical+imaging C-index 0.608, n = 422; pooled out-of-fold C-index
-0.592 for the cross-fitted scores used here) is the single input reused
+0.606 for the cross-fitted scores used here) is the single input reused
 in two trial-design roles. First, standardized by locked cohort
 constants, it enters the Cox analysis as the prespecified baseline
 prognostic covariate — the PROCOVA adjustment. Second, the same score
@@ -88,11 +88,13 @@ in any population.
 
 Adjusting a randomized-trial analysis for prespecified baseline
 prognostic covariates is a regulator-recognized efficiency tool: the FDA
-draft guidance *Adjusting for Covariates in Randomized Clinical Trials
-for Drugs and Biological Products* (2023) describes covariate adjustment
-(including with model-derived prognostic scores) provided the covariates
-and model are prespecified, the score is derived from external/historical
-data rather than the trial's own outcomes, and type I error is preserved.
+final guidance *Adjusting for Covariates in Randomized Clinical Trials
+for Drugs and Biological Products* (June 2023) describes covariate
+adjustment (including with model-derived prognostic scores) provided the
+covariates and model are prespecified, the score is derived from
+external/historical data rather than the trial's own outcomes, and type I
+error is preserved. The guidance describes covariate adjustment
+generally; it does not validate this score or this simulation.
 PROCOVA (prognostic covariate adjustment, commercialized by Unlearn.AI)
 is the best-known implementation: a model trained on historical control
 data predicts each participant's outcome under control, and that
@@ -115,23 +117,25 @@ Clinical-only (5 features: age, T, N, M, sex) and clinical+imaging
 on training folds only (`procova_sim/scores.py`, same protocol as piece
 #1). No patient's score comes from a model that saw that patient's
 outcome — mirroring a locked model applied to future trial patients.
-Pooled out-of-fold C-index: clinical 0.549, clinical+imaging 0.592.
+Pooled out-of-fold C-index: clinical 0.550, clinical+imaging 0.606,
+matching oncology-agent's pooled OOF values under the identical
+protocol (outer seed 42, inner lambda-selection seed fixed at 123).
 
 ### Data-generating mechanism (plasmode)
 
 - Outcome model: piecewise-exponential proportional hazards,
   log hazard = log h₀(t) + γ·z + log(HR)·treat, where z is the
   standardized cross-fitted score and γ is its estimated calibration
-  slope in the cohort (combined score: γ = 0.280 ± 0.056 per SD;
+  slope in the cohort (combined score: γ = 0.313 ± 0.056 per SD;
   clinical: 0.166 ± 0.055). Interval baseline hazards come from Breslow
   increments aggregated over [0, 6mo, 1y, 2y, 3y, 5y, ∞). Simulated
   control-arm survival matches the cohort Kaplan–Meier closely
-  (1y 0.643 vs 0.647; 2y 0.399 vs 0.403; 3y 0.309 vs 0.313).
+  (1y 0.641 vs 0.647; 2y 0.396 vs 0.403; 3y 0.307 vs 0.313).
 - Each replicate bootstrap-resamples N patients from the 422, randomizes
   1:1, draws event times, applies administrative censoring at 3 years
-  plus 2%/year exponential loss to follow-up (~63% events observed).
+  plus 2%/year exponential loss to follow-up (~62.9% events observed).
 - Enrichment replicates resample only from the top-50% combined-score
-  half (~70% events); enrolled N is unchanged, screening burden doubles.
+  half (~71.2% events); enrolled N is unchanged, screening burden doubles.
 
 ### Analysis methods
 
@@ -168,16 +172,16 @@ marked "not specified" rather than assumed.
 | True treatment effect (survival) | HR 0.75 (main) | HR 0.70 scenario; HR 1.00 null for type I error |
 | Significance level | α = 0.05, two-sided Wald test | Same α in the continuous companion (t-test) |
 | Power target | 80% | Required N interpolated on probit(power) vs log(N) (survival) / vs √N (continuous) |
-| Required enrolled N at 80% power, HR 0.75 | Unadjusted 614; clinical-adjusted 610; combined-adjusted 569; enrichment 536; enrichment + adjusted 512 | Interpolated values 613.9 / 610.2 / 568.8 / 535.8 / 512.3 in `results/simulation_results.json` |
+| Required enrolled N at 80% power, HR 0.75 | Unadjusted 626; clinical-adjusted 622; combined-adjusted 568; enrichment 526; enrichment + adjusted 501 | Interpolated values 625.7 / 622.1 / 567.6 / 525.9 / 500.7 in `results/simulation_results.json` |
 | Randomization / N grid | 1:1; survival N = 200–1000 (6 sizes), continuous N = 100–600 | Bootstrap resampling from the 422-patient cohort each replicate |
 | Censoring | Administrative censoring at 3 years (1,095 days) plus independent exponential loss to follow-up at 2%/year | Instant accrual; no stratification factors, interim analyses, or competing risks modeled |
-| Events observed | ~62.6% of enrolled in the main scenario; ~69.6% under enrichment | Mean event fractions across the N grid in `results/simulation_results.json` |
+| Events observed | ~62.9% of enrolled in the main scenario; ~71.2% under enrichment | Mean event fractions across the N grid in `results/simulation_results.json` |
 | Monte Carlo replicates | 5,000 per size (main, null, continuous); 2,000 per size (hr070, clinical_dgp, strong_score) | Power MC SE ≤ 0.007 at 5,000 reps; paired method differences on identical replicates |
-| Type I error (null) | 0.047–0.053 across methods at N = 400/800 (HR 1.00, 5,000 reps) | Continuous companion null: 0.049–0.054; nominal level 0.05 |
-| Prognostic strength (survival) | Calibration slope γ = 0.280 ± 0.056 per SD (combined score); 0.166 ± 0.055 per SD (clinical score) | Strong-score sensitivity γ×1.5 (0.42/SD); clinical-only DGP as negative control |
-| Prognostic strength (continuous) | Implied ρ ≈ 0.33 (combined) and ≈ 0.20 (clinical) from γ via Royston–Sauerbrei R²_D | Scenarios ρ = 0.3 anchored, ρ = 0.4/0.5 hypothetical, clinical ρ = 0.2; effect δ = 0.25 SD |
+| Type I error (null) | 0.046–0.055 across methods at N = 400/800 (HR 1.00, 5,000 reps) | Continuous companion null: 0.048–0.053; nominal level 0.05 |
+| Prognostic strength (survival) | Calibration slope γ = 0.313 ± 0.056 per SD (combined score); 0.166 ± 0.055 per SD (clinical score) | Strong-score sensitivity γ×1.5 (0.47/SD); clinical-only DGP as negative control |
+| Prognostic strength (continuous) | Implied ρ ≈ 0.36 (combined) and ≈ 0.20 (clinical) from γ via Royston–Sauerbrei R²_D | Scenarios ρ = 0.3 anchored, ρ = 0.4/0.5 hypothetical, clinical ρ = 0.2; effect δ = 0.25 SD |
 | Outcome-model assumptions | Piecewise-exponential proportional hazards; constant HR; log hazard linear in the standardized score; baseline hazards over [0, 6mo, 1y, 2y, 3y, 5y, ∞); no treatment-by-score interaction | Non-proportional hazards and differently shaped score effects are not simulated |
-| Enrichment | Top-50% combined-score risk half enrolled; screening ~1,072 patients to enroll 536 (enrichment) or ~1,024 to enroll 512 (enrichment + adjusted) | Screening failures or eligibility criteria beyond the score cutoff: not specified in the configs |
+| Enrichment | Top-50% combined-score risk half enrolled; screening ~1,052 patients to enroll 526 (enrichment) or ~1,002 to enroll 501 (enrichment + adjusted) | Screening failures or eligibility criteria beyond the score cutoff: not specified in the configs |
 | Score missingness / accrual rate in a real trial | Not specified | No missing-score or accrual-rate parameter exists in the simulation configs |
 
 ## Results
@@ -186,12 +190,12 @@ marked "not specified" rather than assumed.
 
 | N | Unadjusted | Clinical-adj | Combined-adj (PROCOVA) | Enrichment | Enrich + adj |
 |---|---|---|---|---|---|
-| 200 | 0.341 | 0.343 | 0.359 | 0.379 | 0.397 |
-| 300 | 0.467 | 0.467 | 0.492 | 0.527 | 0.540 |
-| 400 | 0.590 | 0.593 | 0.627 | 0.651 | 0.671 |
-| 600 | 0.768 | 0.769 | 0.792 | 0.817 | 0.834 |
-| 800 | 0.883 | 0.883 | 0.899 | 0.914 | 0.923 |
-| 1000 | 0.936 | 0.939 | 0.952 | 0.957 | 0.964 |
+| 200 | 0.340 | 0.339 | 0.364 | 0.387 | 0.405 |
+| 300 | 0.462 | 0.460 | 0.500 | 0.525 | 0.548 |
+| 400 | 0.577 | 0.578 | 0.626 | 0.659 | 0.679 |
+| 600 | 0.762 | 0.765 | 0.796 | 0.826 | 0.841 |
+| 800 | 0.877 | 0.879 | 0.898 | 0.917 | 0.930 |
+| 1000 | 0.933 | 0.934 | 0.950 | 0.961 | 0.966 |
 
 ![Line chart of power versus enrolled patients (N = 200–1000) for five analysis methods at true HR 0.75; enrichment plus adjustment is highest and unadjusted lowest at every N, with 95% Monte Carlo error bars.](figures/power_curves.png)
 
@@ -200,8 +204,8 @@ marked "not specified" rather than assumed.
 Dashed line: 80% power. Data: `results/simulation_results.json`.*
 
 Paired power gain of combined-score adjustment over unadjusted:
-+0.037 at N=400, +0.024 at N=600, +0.015 at N=800 (paired SEs ≈ 0.003).
-Clinical-score adjustment gains ≤ +0.003 — the clinical score is too
++0.049 at N=400, +0.034 at N=600, +0.021 at N=800 (paired SEs ≈ 0.004).
+Clinical-score adjustment gains ≤ +0.004 — the clinical score is too
 weak (γ = 0.17/SD) to matter; essentially all of the adjustment benefit
 comes from the imaging component.
 
@@ -209,19 +213,19 @@ comes from the imaging component.
 
 | Method | Required enrolled N | Saving vs unadjusted |
 |---|---|---|
-| Unadjusted | 614 | — |
-| Clinical-adjusted | 610 | 0.6% |
-| Combined-adjusted (PROCOVA) | 569 | **7.4%** |
-| Enrichment (top-50% risk) | 536 | 12.7% (screen ~1,072) |
-| Enrichment + adjusted | 512 | 16.6% (screen ~1,024) |
+| Unadjusted | 626 | — |
+| Clinical-adjusted | 622 | 0.6% |
+| Combined-adjusted (PROCOVA) | 568 | **9.3%** |
+| Enrichment (top-50% risk) | 526 | 15.9% (screen ~1,052) |
+| Enrichment + adjusted | 501 | 20.0% (screen ~1,002) |
 
-![Horizontal bar chart of enrolled patients required for 80% power: unadjusted 614, clinical-adjusted 610, clinical+imaging adjusted 569, enrichment 536, enrichment plus adjusted 512.](figures/required_n.png)
+![Horizontal bar chart of enrolled patients required for 80% power: unadjusted 626, clinical-adjusted 622, clinical+imaging adjusted 568, enrichment 526, enrichment plus adjusted 501.](figures/required_n.png)
 
 *Figure 2. Required enrolled N for 80% power at HR 0.75, interpolated
 on probit(power) vs log(N). Enrichment arms additionally screen twice
 as many patients as they enroll.*
 
-At oncology per-patient costs, 45 fewer enrolled patients (614 → 569)
+At oncology per-patient costs, 58 fewer enrolled patients (626 → 568)
 is still real money and time; it is just not a third of the trial.
 Enrichment's larger saving must be weighed against doubled screening,
 slower accrual per screened patient, and a label/generalizability
@@ -231,8 +235,8 @@ question: the estimated effect applies to the high-risk half.
 
 | N | Unadjusted | Clinical-adj | Combined-adj | Enrichment | Enrich + adj |
 |---|---|---|---|---|---|
-| 400 | 0.053 | 0.052 | 0.051 | 0.050 | 0.051 |
-| 800 | 0.049 | 0.048 | 0.047 | 0.050 | 0.052 |
+| 400 | 0.050 | 0.049 | 0.052 | 0.055 | 0.054 |
+| 800 | 0.046 | 0.046 | 0.048 | 0.049 | 0.050 |
 
 All methods hold the nominal 5% (MC SE ≈ 0.003). Adjustment with a
 locked, externally derived score does not inflate false positives —
@@ -241,16 +245,16 @@ the key regulatory requirement.
 ### Negative control and sensitivities
 
 - **Clinical-only DGP** (imaging carries no true signal): combined
-  adjustment (0.614 at N=400) no longer beats clinical adjustment
-  (0.616), and enrichment by the combined score adds nothing beyond
-  the clinical signal (enrichment 0.607, enrich+adj 0.606, vs
+  adjustment (0.612 at N=400) no longer beats clinical adjustment
+  (0.617), and enrichment by the combined score adds nothing beyond
+  the clinical signal (enrichment 0.605, enrich+adj 0.603, vs
   unadjusted 0.606 at N=400). The simulation does not manufacture an
   imaging benefit where none exists.
-- **HR 0.70**: same ordering; combined adjustment +0.023 at N=400
-  (0.788 vs 0.765).
-- **Stronger future score (γ×1.5, i.e. 0.42/SD)**: combined adjustment
-  gain grows to +0.051 at N=400 (0.631 vs 0.580) and enrichment+adjustment
-  reaches 0.696 — better prognostic models are worth materially more,
+- **HR 0.70**: same ordering; combined adjustment +0.041 at N=400
+  (0.798 vs 0.757).
+- **Stronger future score (γ×1.5, i.e. 0.47/SD)**: combined adjustment
+  gain grows to +0.076 at N=400 (0.629 vs 0.553) and enrichment+adjustment
+  reaches 0.714 — better prognostic models are worth materially more,
   which is the quantitative case for investing in model quality.
 
 ## Why the saving is smaller than (1 − ρ²)
@@ -258,11 +262,11 @@ the key regulatory requirement.
 For a continuous endpoint, ANCOVA adjustment shrinks residual variance
 by (1 − ρ²) and the standard error with it. In a Cox model that is not
 what happens. In these simulations the treatment-effect standard error
-is essentially unchanged by adjustment (mean SE at N=600: 0.1037
-unadjusted vs 0.1039 combined-adjusted). The power gain instead comes
+is essentially unchanged by adjustment (mean SE at N=600: 0.1035
+unadjusted vs 0.1037 combined-adjusted). The power gain instead comes
 from the estimand: the unadjusted Cox model estimates a *marginal*
 hazard ratio attenuated toward 1 by unmodeled heterogeneity
-(mean HR 0.757 when the true conditional HR is 0.75), while the adjusted
+(mean HR 0.759 when the true conditional HR is 0.75), while the adjusted
 model recovers the *conditional* HR (mean 0.750). A slightly larger
 effect estimate at the same SE is a slightly larger z-statistic.
 
@@ -297,16 +301,16 @@ N = 100–600, 5,000 replicates per scenario/size (power MC SE ≤ 0.007).
 
 ρ is anchored to the score's measured prognostic strength, not picked
 freely. The calibration slopes from the survival simulation are
-γ = 0.280/SD (combined) and 0.166/SD (clinical). Under the
+γ = 0.313/SD (combined) and 0.166/SD (clinical). Under the
 Royston–Sauerbrei explained-variation measure for Cox models,
-D = γ√(8/π) and R²_D = D²/(D² + π²/6): combined R²_D = 0.108, clinical
-R²_D = 0.041, i.e. **implied ρ = √R²_D ≈ 0.33 (combined) and ≈ 0.20
+D = γ√(8/π) and R²_D = D²/(D² + π²/6): combined R²_D = 0.132, clinical
+R²_D = 0.041, i.e. **implied ρ = √R²_D ≈ 0.36 (combined) and ≈ 0.20
 (clinical)**. Cross-checks agree: the binormal separation implied by the
-OOF C-indices (0.592/0.549) is 0.33/0.17, and corr(z_combined, log
-survival time) = −0.26 despite censoring attenuation. Scenarios:
+OOF C-indices (0.606/0.550) is 0.38/0.18, and corr(z_combined, log
+survival time) = −0.30 despite censoring attenuation. Scenarios:
 
-- **ρ = 0.3, combined score — empirically anchored** (slightly
-  conservative rounding of 0.33);
+- **ρ = 0.3, combined score — empirically anchored** (conservative
+  rounding down from 0.36);
 - **ρ = 0.4 and ρ = 0.5, combined score — hypothetical**: a stronger
   future model, or an endpoint intrinsically more predictable from
   baseline than survival is (e.g. a PRO with a strong baseline
@@ -326,11 +330,11 @@ closed-form normal approximation in parentheses):
 | Scenario | Unadjusted | ANCOVA-adjusted | Saving | (1−ρ²) theory |
 |---|---|---|---|---|
 | Clinical, ρ = 0.2 (anchored) | 508 | 483 (482) | **4.9%** | 4% |
-| Combined, ρ = 0.3 (anchored) | 507 | 458 (457) | **9.7%** | 9% |
-| Combined, ρ = 0.4 (hypothetical) | 507 | 424 (422) | **16.3%** | 16% |
-| Combined, ρ = 0.5 (hypothetical) | 499 | 376 (377) | **24.6%** | 25% |
+| Combined, ρ = 0.3 (anchored) | 506 | 458 (457) | **9.5%** | 9% |
+| Combined, ρ = 0.4 (hypothetical) | 510 | 424 (422) | **16.9%** | 16% |
+| Combined, ρ = 0.5 (hypothetical) | 496 | 376 (377) | **24.1%** | 25% |
 
-![Two-panel chart. Left: ANCOVA power versus total N for rho = 0.2, 0.3, 0.4, 0.5 against the unadjusted curve. Right: simulated required-N savings of about 5, 10, 16, and 25 percent beside the rho-squared theory bars, with a dashed line at the 7.4 percent survival-endpoint saving.](figures/continuous_power_curves.png)
+![Two-panel chart. Left: ANCOVA power versus total N for rho = 0.2, 0.3, 0.4, 0.5 against the unadjusted curve. Right: simulated required-N savings of about 5, 10, 16, and 25 percent beside the rho-squared theory bars, with a dashed line at the 9.3 percent survival-endpoint saving.](figures/continuous_power_curves.png)
 
 *Figure 3. Continuous-endpoint companion simulation. Left: power by N
 (δ = 0.25 SD, 5,000 replicates per point). Right: effective
@@ -343,20 +347,20 @@ should: residual variance falls to 1 − ρ² (0.91 at ρ = 0.3, 0.75 at
 ρ = 0.5), the treatment-effect SE shrinks by √(1−ρ²) (mean SE at
 N = 400: 0.0999 unadjusted → 0.0955 at ρ = 0.3, 0.0866 at ρ = 0.5),
 and power at N = 400 rises from ~0.70 unadjusted to 0.748 (ρ = 0.3),
-0.782 (ρ = 0.4), 0.827 (ρ = 0.5) — paired gains of +4.5, +8.5, and
-+10.3 percentage points. The clinical-only scenario gains +1.9 pp at
+0.783 (ρ = 0.4), 0.827 (ρ = 0.5) — gains of about +4.7, +8.6, and
++10.7 percentage points against each scenario's unadjusted arm. The clinical-only scenario gains +1.9 pp at
 N = 400 (0.711 → 0.730); and adjusting for the clinical score when the
 outcome is driven by the combined score (effective ρ = 0.089 at
-ρ = 0.3) saves almost nothing (required N 504 vs 507) — the imaging
+ρ = 0.3) saves almost nothing (required N 505 vs 506) — the imaging
 component carries the adjustment value here too. Under the null
 (δ = 0; ρ = 0.3 and 0.5, N = 200/400, 5,000 reps) type I error is
-0.049–0.054 for every method, at the nominal 5%.
+0.048–0.053 for every method, at the nominal 5%.
 
-### Survival (~7%) vs continuous (~10% anchored): why
+### Survival (~9%) vs continuous (~10% anchored): why
 
 At the empirically anchored strength, the continuous-endpoint saving
-(~10%, theory 9% at ρ = 0.3, 10.8% at the exact implied ρ = 0.33) is
-the same order of magnitude as the survival saving (7.4%) — modestly
+(~10%, theory 9% at ρ = 0.3, 13.2% at the exact implied ρ = 0.36) is
+the same order of magnitude as the survival saving (9.3%) — modestly
 larger, not the 25%+ of ρ = 0.5 marketing arithmetic. The mechanisms
 differ, and that is the point of running both:
 
@@ -366,10 +370,10 @@ differ, and that is the point of running both:
   estimate the same mean difference (mean estimate −0.25 either way in
   every scenario). The saving is a direct, predictable function of ρ.
 - **Survival/Cox: no variance reduction, different estimand.** The SE
-  was unchanged by adjustment (0.1037 vs 0.1039 at N = 600); the gain
+  was unchanged by adjustment (0.1035 vs 0.1037 at N = 600); the gain
   came from de-attenuation — the adjusted model recovers the conditional
   HR (0.750) where the unadjusted model estimates a marginal HR pulled
-  toward 1 (0.757) by unmodeled heterogeneity (non-collapsibility).
+  toward 1 (0.759) by unmodeled heterogeneity (non-collapsibility).
   Information is capped by the number of events and censoring, so the
   same prognostic strength buys less.
 
@@ -377,7 +381,7 @@ So quoting (1−ρ²) for a Cox analysis overpromises, and quoting a
 ρ = 0.5 continuous-endpoint saving for *this* score overpromises twice:
 the endpoint arithmetic and the correlation are both more favorable
 than the evidence supports. A defensible planning number for this score
-is ~7% (survival) to ~10% (continuous), with 16–25% available only if a
+is ~9% (survival) to ~10% (continuous), with 16–25% available only if a
 future model — or a more baseline-predictable endpoint — actually
 delivers ρ = 0.4–0.5, which would need to be demonstrated, not assumed.
 
@@ -412,7 +416,7 @@ population. The one-command check of everything reported here is
 
 - **Plasmode DGP favors the score by construction, partially.** The main
   scenario assumes true log-hazard is linear in the combined
-  cross-fitted score with the estimated slope γ = 0.28/SD. If the true
+  cross-fitted score with the estimated slope γ = 0.313/SD. If the true
   prognostic signal is weaker, differently shaped, or the score is
   miscalibrated in the trial population, gains shrink toward the
   clinical-DGP negative control. The γ×1.5 scenario brackets the upside.
@@ -435,7 +439,7 @@ population. The one-command check of everything reported here is
   should not materially change the simulation conclusions.
 - Monte Carlo error: power MC SE ≤ 0.007 (main/null); required-N
   interpolation adds further uncertainty of a few patients. Savings
-  percentages should be read as ≈7%, ≈13%, ≈17%, not exact constants.
+  percentages should be read as ≈9%, ≈16%, ≈20%, not exact constants.
 
 ## Installation and quickstart
 
@@ -472,8 +476,8 @@ this repository.
   regenerates the committed continuous results and figure in place;
   add `--data PATH` to also rerun the 11-minute survival simulation.
 - **Seeds (all fixed in code):** cross-fitting outer folds seed 42,
-  inner lambda-selection folds seeds 123 + fold
-  (`procova_sim/scores.py`); survival scenarios use seed bases
+  inner lambda-selection folds fixed seed 123 for every outer fold,
+  matching oncology-agent (`procova_sim/scores.py`); survival scenarios use seed bases
   1000/2000/3000/4000/5000 (main/null/hr070/clinical_dgp/strong_score)
   plus the size index (`run_simulation.py`); the continuous companion
   starts at seed 20261221 and increments per scenario/size
@@ -485,7 +489,7 @@ this repository.
 - **Numbers:** every figure and table value in this README is taken
   from `results/simulation_results.json` and
   `results/continuous_results.json`; `reproduce.py` re-derives the
-  headline savings (614 → 569, ~7.4%; 507 → 458, ~9.7%) from those
+  headline savings (626 → 568, ~9.3%; 506 → 458, ~9.5%) from those
   files and fails if they drift.
 
 ## Data availability, ethics, and intended use

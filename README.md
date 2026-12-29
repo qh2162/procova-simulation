@@ -12,6 +12,7 @@ Author: Qiao Huang ([qh2162](https://github.com/qh2162))
 - [Where this fits](#where-this-fits)
 - [Background: covariate adjustment and PROCOVA](#background-covariate-adjustment-and-procova)
 - [Methods (prespecified)](#methods-prespecified)
+- [Parameter and sensitivity summary](#parameter-and-sensitivity-summary)
 - [Results](#results)
 - [Why the saving is smaller than (1 − ρ²)](#why-the-saving-is-smaller-than-1--ρ²)
 - [Continuous-endpoint companion simulation (ANCOVA)](#continuous-endpoint-companion-simulation-ancova)
@@ -67,6 +68,21 @@ This repository completes a chain:
    [medical-vlm-finetune](https://github.com/qh2162/medical-vlm-finetune).
 3. **This piece — trial design**: given that locked prognostic model,
    what is it worth inside a randomized trial, in power and patients?
+
+Concretely, the imaging-enhanced risk score from oncology-agent
+(clinical+imaging C-index 0.608, n = 422; pooled out-of-fold C-index
+0.592 for the cross-fitted scores used here) is the single input reused
+in two trial-design roles. First, standardized by locked cohort
+constants, it enters the Cox analysis as the prespecified baseline
+prognostic covariate — the PROCOVA adjustment. Second, the same score
+is the risk-stratification variable for enrichment: only patients in
+its top-50% risk half are enrolled, alone or combined with the
+covariate adjustment. Both uses assume the score transports to the
+trial population; oncology-agent's external validation found that the
+imaging gain did not transport to an early-stage surgical cohort, so
+the savings below are conditional on case-mix match (and, in a real
+trial, on score lock and recalibration), not a property of the score
+in any population.
 
 ## Background: covariate adjustment and PROCOVA
 
@@ -138,6 +154,31 @@ Required N for 80% power is interpolated on probit(power) vs log(N).
 Monte Carlo SE of a power estimate at 5,000 reps is ≤ 0.007; paired
 differences between methods on identical replicates have smaller SEs
 (reported in `results/simulation_results.json`).
+
+## Parameter and sensitivity summary
+
+All values below are taken from the committed configs and results
+(`run_simulation.py`, `run_continuous_simulation.py`,
+`procova_sim/simulate.py`, `results/simulation_results.json`,
+`results/continuous_results.json`); anything the configs do not set is
+marked "not specified" rather than assumed.
+
+| Parameter | Value used | Sensitivity / note |
+|---|---|---|
+| True treatment effect (survival) | HR 0.75 (main) | HR 0.70 scenario; HR 1.00 null for type I error |
+| Significance level | α = 0.05, two-sided Wald test | Same α in the continuous companion (t-test) |
+| Power target | 80% | Required N interpolated on probit(power) vs log(N) (survival) / vs √N (continuous) |
+| Required enrolled N at 80% power, HR 0.75 | Unadjusted 614; clinical-adjusted 610; combined-adjusted 569; enrichment 536; enrichment + adjusted 512 | Interpolated values 613.9 / 610.2 / 568.8 / 535.8 / 512.3 in `results/simulation_results.json` |
+| Randomization / N grid | 1:1; survival N = 200–1000 (6 sizes), continuous N = 100–600 | Bootstrap resampling from the 422-patient cohort each replicate |
+| Censoring | Administrative censoring at 3 years (1,095 days) plus independent exponential loss to follow-up at 2%/year | Instant accrual; no stratification factors, interim analyses, or competing risks modeled |
+| Events observed | ~62.6% of enrolled in the main scenario; ~69.6% under enrichment | Mean event fractions across the N grid in `results/simulation_results.json` |
+| Monte Carlo replicates | 5,000 per size (main, null, continuous); 2,000 per size (hr070, clinical_dgp, strong_score) | Power MC SE ≤ 0.007 at 5,000 reps; paired method differences on identical replicates |
+| Type I error (null) | 0.047–0.053 across methods at N = 400/800 (HR 1.00, 5,000 reps) | Continuous companion null: 0.049–0.054; nominal level 0.05 |
+| Prognostic strength (survival) | Calibration slope γ = 0.280 ± 0.056 per SD (combined score); 0.166 ± 0.055 per SD (clinical score) | Strong-score sensitivity γ×1.5 (0.42/SD); clinical-only DGP as negative control |
+| Prognostic strength (continuous) | Implied ρ ≈ 0.33 (combined) and ≈ 0.20 (clinical) from γ via Royston–Sauerbrei R²_D | Scenarios ρ = 0.3 anchored, ρ = 0.4/0.5 hypothetical, clinical ρ = 0.2; effect δ = 0.25 SD |
+| Outcome-model assumptions | Piecewise-exponential proportional hazards; constant HR; log hazard linear in the standardized score; baseline hazards over [0, 6mo, 1y, 2y, 3y, 5y, ∞); no treatment-by-score interaction | Non-proportional hazards and differently shaped score effects are not simulated |
+| Enrichment | Top-50% combined-score risk half enrolled; screening ~1,072 patients to enroll 536 (enrichment) or ~1,024 to enroll 512 (enrichment + adjusted) | Screening failures or eligibility criteria beyond the score cutoff: not specified in the configs |
+| Score missingness / accrual rate in a real trial | Not specified | No missing-score or accrual-rate parameter exists in the simulation configs |
 
 ## Results
 
@@ -360,6 +401,14 @@ delivers ρ = 0.4–0.5, which would need to be demonstrated, not assumed.
   ≈25%, not exact constants (they track ρ² theory within ~1 pp).
 
 ## Assumptions and limitations
+
+These are simulation assumptions for a methods comparison, **not
+regulatory advice** and not a design recommendation for any specific
+study: whether a prognostic-score adjustment or enrichment strategy is
+acceptable in a real trial depends on the locked model, the prespecified
+estimand, and alignment with the relevant regulator for the target
+population. The one-command check of everything reported here is
+`python3 reproduce.py` (see Reproducibility below).
 
 - **Plasmode DGP favors the score by construction, partially.** The main
   scenario assumes true log-hazard is linear in the combined

@@ -6,6 +6,10 @@
 
 Author: Qiao Huang ([qh2162](https://github.com/qh2162))
 
+![Grouped bars of conditional simulation estimates of enrolled patients required for 80% power at HR 0.75 in the PROCOVA v2 component-based simulation. Main scenario: unadjusted 656, clinical plus log-volume 618, clinical plus radiomics 602. No-incremental-imaging scenario: unadjusted 642, clinical plus log-volume 604, clinical plus radiomics 603.](figures/hero.png)
+
+*PROCOVA v2 conditional simulation estimates (see the v2 addendum below): the estimated radiomics advantage over clinical + log-volume is 16 patients under the main scenario and 1 patient when imaging carries no increment beyond volume. Historical v1 results are reported separately below and are unchanged.*
+
 ## Contents
 
 - [Headline result](#headline-result)
@@ -16,6 +20,7 @@ Author: Qiao Huang ([qh2162](https://github.com/qh2162))
 - [Results](#results)
 - [Why the saving is smaller than (1 − ρ²)](#why-the-saving-is-smaller-than-1--ρ²)
 - [Continuous-endpoint companion simulation (ANCOVA)](#continuous-endpoint-companion-simulation-ancova)
+- [PROCOVA v2: component-based simulation (2026-12-29 addendum)](#procova-v2-component-based-simulation-2026-12-29-addendum)
 - [Assumptions and limitations](#assumptions-and-limitations)
 - [Installation and quickstart](#installation-and-quickstart)
 - [Reproducibility](#reproducibility)
@@ -24,7 +29,13 @@ Author: Qiao Huang ([qh2162](https://github.com/qh2162))
 - [Citation](#citation)
 - [License](#license)
 
-## Headline result
+## Headline result (historical v1)
+
+The headline result in this section is the historical v1 plasmode
+simulation, preserved unchanged. The later component-based v2
+simulation is reported separately in the
+[PROCOVA v2 addendum](#procova-v2-component-based-simulation-2026-12-29-addendum)
+below; v1 and v2 estimates should not be mixed.
 
 How much sample size does an imaging-enhanced prognostic score actually
 save in a randomized survival trial? This repository answers with a
@@ -404,6 +415,49 @@ delivers ρ = 0.4–0.5, which would need to be demonstrated, not assumed.
 - Monte Carlo error as before: required-N savings are ≈5%, ≈10%, ≈16%,
   ≈25%, not exact constants (they track ρ² theory within ~1 pp).
 
+## PROCOVA v2: component-based simulation (2026-12-29 addendum)
+
+Separately versioned addendum; the historical v1 results above are
+unchanged and are distinct from the v2 estimates in this section.
+Full tables: [`docs/PROCOVA_V2.md`](docs/PROCOVA_V2.md);
+per-cell aggregate results: `results/procova_v2_summary.csv`. The
+complete v2 simulation implementation is not yet published; this
+addendum publishes the design summary and aggregate results only, so
+full v2 code reproducibility is not claimed.
+
+The v1 plasmode DGP generates outcomes from the combined candidate
+score itself, which favors that score by construction. V2 instead
+generates outcomes from measured components (clinical, log-volume
+residual, radiomics residual; coefficients 0.182 / 0.238 / 0.151 per
+SD), so no candidate score is the true outcome model. Strategies
+P0-P5 (unadjusted; clinical; log-volume; clinical+log-volume;
+clinical+46-feature radiomics; clinical+PyRadiomics) share common
+simulated datasets within each replicate; 2,000 replicates per cell;
+required N for 80% power by probit(power) vs log(N) interpolation.
+
+| Scenario | P0 unadjusted | P3 clinical+log-volume | P4 clinical+radiomics | P4 advantage over P3 |
+|---|---:|---:|---:|---:|
+| Main (strong volume) | 656 | 618 | 602 | 16 patients |
+| Weak imaging | 642 | 630 | 631 | -1 patient |
+| No incremental imaging | 642 | 604 | 603 | 1 patient |
+| Attenuated external | 606 | 600 | 598 | 2 patients |
+| Score miscalibration | 658 | 644 | 644 | 0 patients |
+| Non-proportional hazards | 791 | 774 | 762 | 12 patients |
+
+**Reading.** All sample-size reductions in this section are
+conditional simulation estimates under the stated DGPs. Under the
+main DGP the estimated required N is 16 patients lower with the
+radiomics score than with clinical+log-volume alone (602 vs 618).
+In the no-incremental-imaging scenario that estimated advantage is
+1 patient (603 vs 604): if imaging adds nothing beyond volume, no
+material adjustment saving beyond volume is estimated. These are
+conditional simulation results only — not demonstrated
+clinical-trial benefits. Estimated savings are read from simulated
+required N, never inferred from C-index differences, and would
+require score transport and case-mix match to the trial population. A plasmode-favoring diagnostic quantifies
+the v1 bias direction: generating outcomes from the P4 score itself
+widens the P4-vs-P3 power gap at N=600 from +0.014 to +0.028.
+
 ## Assumptions and limitations
 
 These are simulation assumptions for a methods comparison, **not
@@ -529,15 +583,17 @@ results/
   simulation_summary.csv   tidy summary table
   continuous_results.json  continuous-endpoint results incl. rho anchors
   continuous_summary.csv   tidy summary table
-figures/                 power_curves.png, required_n.png,
+  procova_v2_summary.csv   v2 per-cell results (aggregate only)
+figures/                 hero.png, power_curves.png, required_n.png,
                          continuous_power_curves.png
+docs/PROCOVA_V2.md       v2 component-based simulation addendum
+scripts/make_hero_figure.py  v2 hero figure from results/procova_v2_summary.csv
 tests/                   unit tests (test_core.py) + smoke tests (test_smoke.py)
 .github/workflows/ci.yml lint + tests + smoke reproduction
 pyproject.toml           package metadata, ruff and pytest config
 requirements.txt         pinned environment for the committed results
 CITATION.cff             citation metadata
 CONTRIBUTING.md          development and contribution guide
-STATUS.md                status and next steps
 ```
 
 ## Citation
